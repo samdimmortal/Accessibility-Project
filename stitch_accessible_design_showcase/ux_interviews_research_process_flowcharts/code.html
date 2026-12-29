@@ -1,0 +1,863 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UX Interviews, Research &amp; Process Flowcharts — Inclusive by Design</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#1D4ED8',
+        'on-accent': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#690005',
+        'swatch-black': '#000000',
+        'swatch-white': '#FFFFFF',
+        'swatch-grey': '#52525B',
+        'swatch-red': '#B91C1C',
+        'swatch-blue': '#1D4ED8',
+        'swatch-green': '#15803D',
+        'swatch-yellow': '#A16207',
+        'swatch-purple': '#7E22CE',
+        'light-primary': '#000000',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B1B1E',
+        'light-on-primary-container': '#F3F0F4',
+        'light-secondary': '#47464A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E4E1E6',
+        'light-on-secondary-container': '#1B1B1E',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#111111',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#111111',
+        'light-surface-container-low': '#F8F8F8',
+        'light-surface-container': '#F1F1F1',
+        'light-surface-container-high': '#E5E5E5',
+        'light-on-surface-variant': '#47464A',
+        'light-outline': '#5F5E61',
+        'light-outline-variant': '#D4D4D8',
+        'dark-primary': '#FFFFFF',
+        'dark-on-primary': '#000000',
+        'dark-primary-container': '#27272A',
+        'dark-on-primary-container': '#F4F4F5',
+        'dark-secondary': '#C8C5CA',
+        'dark-on-secondary': '#1B1B1E',
+        'dark-secondary-container': '#303033',
+        'dark-on-secondary-container': '#E4E1E6',
+        'dark-background': '#141313',
+        'dark-on-background': '#F4F4F5',
+        'dark-surface': '#141313',
+        'dark-on-surface': '#F4F4F5',
+        'dark-surface-container-low': '#1C1B1C',
+        'dark-surface-container': '#201F20',
+        'dark-surface-container-high': '#2B2A2A',
+        'dark-on-surface-variant': '#C8C5CA',
+        'dark-outline': '#919095',
+        'dark-outline-variant': '#3F3F46',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Libre Baskerville"', 'sans-serif'],
+        'headline': ['"Libre Baskerville"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-surface text-light-on-surface font-body antialiased selection:bg-accent selection:text-on-accent" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div id="global-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-gutter-md focus:py-gutter-sm focus:bg-light-primary focus:text-light-on-primary focus:rounded-sm focus:font-label focus:text-label-lg focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-accent">
+    Skip to main content
+  </a>
+
+  <!-- Shared Editorial Header -->
+  <header class="border-b border-light-outline-variant bg-light-surface">
+    <div class="max-w-6xl mx-auto px-page-margin py-gutter-lg">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-lg border-b border-light-outline-variant">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg font-bold tracking-tight text-light-on-surface mr-gutter-xs">
+            INCLUSIVE BY DESIGN
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm border border-light-outline bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="mono-sm">WCAG 2.2 AA</span>
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface-variant">
+            <span data-design-text-token="mono-sm">Research &amp; Interviews</span>
+          </span>
+        </div>
+
+        <a href="../inclusive-by-design/InclusiveByDesign.html" class="inline-flex items-center justify-center gap-gutter-xs min-h-11 px-gutter-md py-gutter-sm rounded-full bg-light-surface text-light-on-surface font-label text-label-lg border border-light-outline hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Accessibility Showcase</span>
+        </a>
+      </div>
+
+      <!-- Cross-Page Navigation -->
+      <nav aria-label="Knowledge series pages" class="py-gutter-md border-b border-light-outline-variant">
+        <ul class="flex flex-wrap items-center gap-gutter-md">
+          <li>
+            <a href="../inclusive-by-design/InclusiveByDesign.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">Accessibility Showcase</span>
+            </a>
+          </li>
+          <li>
+            <a href="../ux-ui-senior-craft/UxUiSeniorCraft.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">UI / UX Senior Craft</span>
+            </a>
+          </li>
+          <li>
+            <a href="../hmi-human-factors/HmiHumanFactors.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">HMI &amp; Human Factors</span>
+            </a>
+          </li>
+          <li>
+            <a href="../ibm-design-thinking/IbmDesignThinking.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">IBM Design Thinking</span>
+            </a>
+          </li>
+          <li>
+            <a href="../design-system-showcase/DesignSystemShowcase.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">Design System</span>
+            </a>
+          </li>
+          <li>
+            <a href="../medical-ux/MedicalUx.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">Medical UX</span>
+            </a>
+          </li>
+          <li>
+            <a href="UxInterviewsResearch.html" aria-current="page" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface underline underline-offset-8 decoration-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">Interviews &amp; Flowcharts</span>
+            </a>
+          </li>
+          <li>
+            <a href="../skills-toolchain/SkillsToolchain.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">Skills &amp; Toolchain</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Editorial Hero -->
+      <div class="py-gutter-xl md:py-section max-w-3xl">
+        <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface tracking-tight text-balance mb-gutter-md">
+          UX Interviews, Research &amp; Process Flowcharts
+        </h1>
+        <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface-variant text-pretty mb-gutter-lg">
+          Interactive decision flowcharts for the 5-stage Design Process, selecting UX research methods, and running unbiased user interviews.
+        </p>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface max-w-prose text-pretty">
+          Click any node in either flowchart below to inspect its deliverables, metrics, tools, and senior-level interview prompts.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="focus:outline-none">
+
+    <!-- Section 1: Interactive Visual Flowchart 1 — 5-Stage Design Process Tree -->
+    <section aria-labelledby="process-flow-heading" class="border-b border-light-outline-variant py-gutter-xl md:py-section bg-light-surface-container-low">
+      <div class="max-w-6xl mx-auto px-page-margin">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+          <div class="max-w-2xl">
+            <h2 id="process-flow-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface mb-gutter-sm">
+              Interactive Flowchart: 5-Stage Design Process
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Follow the bidirectional flow from Discover to Test. Click any node or sub-step card below to open and close its full methodology, deliverables, and practitioner notes.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-gutter-xs">
+            <button type="button" id="process-expand-all" class="min-h-11 px-gutter-md rounded-full border border-light-outline bg-light-surface font-label text-label-sm text-light-on-surface hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+              Open All Cards
+            </button>
+            <button type="button" id="process-collapse-all" class="min-h-11 px-gutter-md rounded-full border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface-variant hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+              Collapse All
+            </button>
+          </div>
+        </div>
+
+        <!-- 5-Stage Branching Tree Columns -->
+        <div id="process-tree" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-start">
+          <!-- Rendered by JS for clean, consistent open/close tree cards -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Visual Flowchart 2 — Choosing a UX Research Method -->
+    <section aria-labelledby="research-flow-heading" class="border-b border-light-outline-variant py-gutter-xl md:py-section bg-light-surface">
+      <div class="max-w-6xl mx-auto px-page-margin">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+          <div class="max-w-2xl">
+            <h2 id="research-flow-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface mb-gutter-sm">
+              Interactive Flowchart: Choosing a UX Research Method
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Trace the decision tree from “I want to know...” down to each research cluster. Click any cluster to open its methods, or click any individual method, metric, or tool card to expand its full guide.
+            </p>
+          </div>
+          <button type="button" id="research-toggle-all" class="min-h-11 px-gutter-md rounded-full border border-light-outline bg-light-surface font-label text-label-sm text-light-on-surface hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+            Open All Clusters
+          </button>
+        </div>
+
+        <!-- Root Node: I want to know... -->
+        <div class="flex flex-col items-center">
+          <div class="px-gutter-lg py-gutter-sm rounded-sm border border-dashed border-light-outline bg-light-surface-container-low">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">I want to know...</span>
+          </div>
+          <div class="w-px h-6 border-l border-dashed border-light-outline" aria-hidden="true"></div>
+          <div class="hidden md:block w-2/3 h-px border-t border-dashed border-light-outline" aria-hidden="true"></div>
+        </div>
+
+        <!-- 3 Primary Decision Branches -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md mt-2 mb-gutter-lg">
+          <button type="button" data-branch="want" aria-expanded="true" class="branch-btn min-h-11 p-gutter-md rounded-md border-2 border-accent bg-light-surface text-light-on-surface flex flex-col items-center gap-gutter-xs text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">settings_suggest</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md">...what users want</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Design with them · Talk to them</span>
+          </button>
+
+          <button type="button" data-branch="works" aria-expanded="false" class="branch-btn min-h-11 p-gutter-md rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface flex flex-col items-center gap-gutter-xs text-center hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">fact_check</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md">...if my design / feature works</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Product Analysis &amp; Validation</span>
+          </button>
+
+          <button type="button" data-branch="doing" aria-expanded="false" class="branch-btn min-h-11 p-gutter-md rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface flex flex-col items-center gap-gutter-xs text-center hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">analytics</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md">...how my product is doing</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">What users Say vs. What users Do</span>
+          </button>
+        </div>
+
+        <!-- Intermediate Decision Prompts (Say vs. Do / How many customers?) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md mb-gutter-xl">
+          <div class="p-gutter-md rounded-sm border border-dashed border-light-outline bg-light-surface-container-low text-center">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant block mb-1">How do you want to learn?</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Design with them → Participatory · Talk to them → Ethnographic</span>
+          </div>
+          <div class="p-gutter-md rounded-sm border border-dashed border-light-outline bg-light-surface-container-low text-center">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant block mb-1">Evaluate usability &amp; lift</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Combine qualitative studies with SUS, CES &amp; conversion</span>
+          </div>
+          <div class="p-gutter-md rounded-sm border border-dashed border-light-outline bg-light-surface-container-low text-center">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant block mb-1">How many customers?</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">A few → Ethnographic · Lots → Survey · Do → Quantitative</span>
+          </div>
+        </div>
+
+        <!-- 6 Interactive Expandable Cluster Trees (with nested Open/Close Method Cards) -->
+        <div id="research-clusters" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-start">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Convergence Node: Ok, now what? -> Qualitative Data Synthesis -->
+        <div class="flex flex-col items-center mt-gutter-xl">
+          <div class="w-px h-6 border-l border-dashed border-light-outline" aria-hidden="true"></div>
+          <div class="px-gutter-lg py-gutter-xs rounded-sm border border-dashed border-light-outline bg-light-surface-container-low">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">? Ok, now what? → Synthesize into shared team alignment below</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: User Interview Question Reframer -->
+    <section aria-labelledby="interview-heading" class="border-b border-light-outline-variant py-gutter-xl md:py-section bg-light-surface-container-low">
+      <div class="max-w-6xl mx-auto px-page-margin">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+          <div class="max-w-2xl">
+            <h2 id="interview-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface mb-gutter-sm">
+              User Interview &amp; Design Critique Field Guide
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Compare biased, hypothetical prompts against neutral behavioral questions that uncover real workflows.
+            </p>
+          </div>
+          <div role="tablist" aria-label="Interview context" class="inline-flex flex-wrap gap-gutter-xs p-1 rounded-full border border-light-outline-variant bg-light-surface">
+            <button type="button" role="tab" aria-selected="true" data-iv="discovery" class="iv-tab min-h-11 px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Discovery</button>
+            <button type="button" role="tab" aria-selected="false" data-iv="usability" class="iv-tab min-h-11 px-gutter-md rounded-full text-light-on-surface font-label text-label-sm hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Usability Study</button>
+            <button type="button" role="tab" aria-selected="false" data-iv="hiring" class="iv-tab min-h-11 px-gutter-md rounded-full text-light-on-surface font-label text-label-sm hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Senior Hiring Loop</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+          <article class="p-gutter-lg rounded-md border border-light-outline-variant bg-light-surface flex flex-col gap-gutter-sm h-full">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-error">AVOID · LEADING OR HYPOTHETICAL</span>
+            <p id="iv-avoid" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+              “Would you use an AI assistant if we added it to the dashboard?”
+            </p>
+            <p id="iv-avoid-why" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-auto pt-gutter-sm border-t border-light-outline-variant">
+              Users politely say yes to hypothetical future features, producing false-positive validation.
+            </p>
+          </article>
+
+          <article class="p-gutter-lg rounded-md border border-light-outline-variant bg-light-surface flex flex-col gap-gutter-sm h-full">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success">ASK INSTEAD · BEHAVIORAL &amp; PAST-TENSE</span>
+            <p id="iv-ask" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+              “Walk me through the last time you had to pull that report—where did you get stuck?”
+            </p>
+            <p id="iv-ask-why" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-auto pt-gutter-sm border-t border-light-outline-variant">
+              Anchoring on a specific recent memory reveals actual workarounds, tools, and emotional friction.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-light-surface pt-gutter-xl pb-24">
+    <div class="max-w-6xl mx-auto px-page-margin">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-light-outline-variant">
+        <div class="md:col-span-6 flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Inclusive by Design — Knowledge Series</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Built with semantic HTML5, WCAG 2.2 AA contrast tokens, and interactive research decision guides.
+          </p>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Explore</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant">
+            <li><a href="../inclusive-by-design/InclusiveByDesign.html" class="text-accent hover:underline">Accessibility Showcase</a></li>
+            <li><a href="../medical-ux/MedicalUx.html" class="text-accent hover:underline">Medical UX</a></li>
+            <li><a href="../ux-ui-senior-craft/UxUiSeniorCraft.html" class="text-accent hover:underline">UI / UX Senior Craft</a></li>
+            <li><a href="../design-system-showcase/DesignSystemShowcase.html" class="text-accent hover:underline">Design System</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Contact</h3>
+          <a href="mailto:samdimmortal@gmail.com" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent hover:underline break-all">samdimmortal@gmail.com</a>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Hosted on GitHub Pages.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const live = document.getElementById('global-live-region');
+      function announce(msg) {
+        live.textContent = '';
+        setTimeout(() => { live.textContent = msg; }, 50);
+      }
+
+      // 1. Design Process 5-Stage Interactive Tree with Open/Close Sub-Cards
+      const processStages = [
+        {
+          id: 'discover',
+          num: '01',
+          title: 'Discover',
+          icon: 'psychology',
+          items: [
+            {
+              title: 'Research (Primary & Secondary)',
+              meta: 'Foundation',
+              desc: 'Combine secondary desk research (clinical literature, analytics, support logs) with primary field interviews and contextual observation.',
+              output: 'Evidence brief & research repository'
+            },
+            {
+              title: 'Empathy Map',
+              meta: 'Alignment',
+              desc: 'Capture what users Say, Think, Do, and Feel in a single shared quadrant to expose contradictions between attitudes and real behavior.',
+              output: '4-quadrant synthesis canvas'
+            },
+            {
+              title: 'Competitive Analysis',
+              meta: 'Benchmark',
+              desc: 'Audit direct and indirect products for workflow friction, accessibility compliance, and unmet clinical or enterprise gaps.',
+              output: 'Heuristic & feature matrix'
+            }
+          ]
+        },
+        {
+          id: 'define',
+          num: '02',
+          title: 'Define',
+          icon: 'edit_note',
+          items: [
+            {
+              title: 'User Persona',
+              meta: 'Archetype',
+              desc: 'Behavioral profiles grounded in real interview patterns—focusing on goals, constraints, environment, and accessibility needs rather than demographics.',
+              output: 'Role & constraint cards'
+            },
+            {
+              title: 'User Journey',
+              meta: 'End-to-End Flow',
+              desc: 'Map every chronological step, system touchpoint, emotional high/low, and failure point across the user or patient lifecycle.',
+              output: 'Service & patient journey map'
+            },
+            {
+              title: 'Redefining Problem Statement',
+              meta: 'Framing',
+              desc: 'Reframe symptoms into a sharp, human-centered problem statement anchored in observed evidence before jumping to UI solutions.',
+              output: 'Point-of-View (POV) statement'
+            },
+            {
+              title: 'Hypothesis',
+              meta: 'Testable Bet',
+              desc: 'Pair each proposed intervention with a measurable outcome: "We believe [change] for [persona] will achieve [metric]."',
+              output: 'Prioritized experiment backlog'
+            }
+          ]
+        },
+        {
+          id: 'ideate',
+          num: '03',
+          title: 'Ideate',
+          icon: 'lightbulb',
+          items: [
+            {
+              title: 'How Might We',
+              meta: 'Divergence',
+              desc: 'Convert problem statements into open-ended "How Might We..." prompts that invite multiple architectural and interaction directions.',
+              output: 'HMW prompt cluster'
+            },
+            {
+              title: 'Solution & Business Opportunities',
+              meta: 'Strategy',
+              desc: 'Evaluate concepts on user desirability, clinical safety, technical feasibility, and measurable business or operational impact.',
+              output: '2x2 Impact vs. Effort matrix'
+            },
+            {
+              title: 'Brainstorming Ideas',
+              meta: 'Co-Creation',
+              desc: 'Time-boxed Crazy 8s and cross-functional sketching with engineering, PM, and clinical advisors to surface edge cases early.',
+              output: 'Annotated concept sketches'
+            },
+            {
+              title: 'User Interactions & Touchpoints',
+              meta: 'Architecture',
+              desc: 'Define micro-interactions, keyboard flows, notifications, and multi-device handoffs across web, mobile, and embedded hardware.',
+              output: 'Task flow & state diagram'
+            }
+          ]
+        },
+        {
+          id: 'prototype',
+          num: '04',
+          title: 'Prototype',
+          icon: 'design_services',
+          items: [
+            {
+              title: 'Lo-fi Paper Wireframes',
+              meta: 'Speed',
+              desc: 'Test information hierarchy and label clarity in minutes without visual polish biasing participant feedback.',
+              output: 'Clickable paper/wireframe flows'
+            },
+            {
+              title: 'Design System',
+              meta: 'Consistency',
+              desc: 'Assemble screens from tokenized typography, WCAG 2.2 AA contrast pairs, and keyboard-verified component primitives.',
+              output: 'Tokens & component kit'
+            },
+            {
+              title: 'Hi-fi Prototypes',
+              meta: 'Fidelity',
+              desc: 'Build realistic interactive prototypes with real data, error states, and screen-reader semantics for realistic validation.',
+              output: 'Interactive HTML/Figma prototype'
+            }
+          ]
+        },
+        {
+          id: 'test',
+          num: '05',
+          title: 'Test',
+          icon: 'fact_check',
+          items: [
+            {
+              title: 'Moderated Usability Study',
+              meta: 'Validation',
+              desc: 'Observe representative users completing uncoached tasks while measuring task completion, time-on-task, error recovery, and accessibility.',
+              output: 'Severity-rated findings & loop-back'
+            }
+          ]
+        }
+      ];
+
+      const processTreeEl = document.getElementById('process-tree');
+      function renderProcessTree(expandAll = false) {
+        processTreeEl.innerHTML = processStages.map((stage, sIdx) => `
+          <div class="flex flex-col">
+            <div class="p-gutter-md rounded-md border-2 border-light-outline bg-light-surface flex items-center justify-between gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">${stage.icon}</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">${stage.title}</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">${stage.num}</span>
+            </div>
+
+            <div class="ml-4 pl-gutter-md border-l border-dashed border-light-outline flex flex-col gap-gutter-xs pt-gutter-sm">
+              ${stage.items.map((item, iIdx) => {
+                const isOpen = expandAll || (sIdx === 0 && iIdx === 0);
+                return `
+                  <div class="rounded-sm border border-light-outline-variant bg-light-surface overflow-hidden">
+                    <button
+                      type="button"
+                      aria-expanded="${isOpen}"
+                      class="process-item-toggle w-full min-h-11 px-gutter-sm py-gutter-xs text-left flex items-center justify-between gap-gutter-xs hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+                    >
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm font-bold text-light-on-surface">${item.title}</span>
+                      <span class="material-symbols-outlined text-label-lg text-light-on-surface-variant shrink-0 transition-transform" aria-hidden="true">${isOpen ? 'expand_less' : 'expand_more'}</span>
+                    </button>
+                    <div class="process-item-body px-gutter-sm pb-gutter-sm pt-gutter-xs border-t border-light-outline-variant bg-light-surface-container-low flex flex-col gap-gutter-xs" ${isOpen ? '' : 'hidden'}>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent">${item.meta}</span>
+                      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">${item.desc}</p>
+                      <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Output: ${item.output}</p>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `).join('');
+
+        processTreeEl.querySelectorAll('.process-item-toggle').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const expanded = btn.getAttribute('aria-expanded') === 'true';
+            btn.setAttribute('aria-expanded', String(!expanded));
+            const body = btn.nextElementSibling;
+            body.hidden = expanded;
+            btn.querySelector('.material-symbols-outlined').textContent = expanded ? 'expand_more' : 'expand_less';
+            announce(`${btn.querySelector('span').textContent} ${expanded ? 'collapsed' : 'expanded'}`);
+          });
+        });
+      }
+
+      renderProcessTree(false);
+
+      document.getElementById('process-expand-all').addEventListener('click', () => {
+        renderProcessTree(true);
+        announce('All design process cards opened.');
+      });
+      document.getElementById('process-collapse-all').addEventListener('click', () => {
+        processTreeEl.querySelectorAll('.process-item-toggle').forEach((btn) => {
+          btn.setAttribute('aria-expanded', 'false');
+          btn.nextElementSibling.hidden = true;
+          btn.querySelector('.material-symbols-outlined').textContent = 'expand_more';
+        });
+        announce('All design process cards collapsed.');
+      });
+
+      // 2. UX Research Method Flowchart with Expandable Cluster & Method Cards
+      const researchClusters = [
+        {
+          id: 'participatory',
+          branch: 'want',
+          title: 'Participatory Design',
+          path: 'What users want -> Design with them',
+          summary: 'Co-create mental models and information architecture directly with users before committing to layouts.',
+          items: [
+            { name: 'Card Sorting', kind: 'Method', detail: 'Participants group labeled topics into categories (open or closed) to shape navigation menus and IA.' },
+            { name: 'Cognitive Mapping', kind: 'Method', detail: 'Users draw how they mentally connect concepts, workflows, or clinical tools in their daily routine.' },
+            { name: 'What’s on your Radar', kind: 'Method', detail: 'Target-shaped prioritization where users place features or pain points closer to the center by urgency.' },
+            { name: 'Build Your Own', kind: 'Method', detail: 'Give users modular UI blocks to assemble their ideal dashboard or workflow from scratch.' },
+            { name: 'Buy a Feature', kind: 'Method', detail: 'Give stakeholders or users a fixed budget to "purchase" competing features, forcing real trade-offs.' }
+          ]
+        },
+        {
+          id: 'ethnographic',
+          branch: 'want',
+          title: 'Ethnographic Study',
+          path: 'Talk to them / A few customers',
+          summary: 'Observe real environments and interview a small number of domain practitioners in depth.',
+          items: [
+            { name: 'Stakeholder Interviews', kind: 'Method', detail: 'Align with clinical leads, PMs, and support teams on business constraints, regulatory risk, and domain vocabulary.' },
+            { name: 'Contextual Inquiry', kind: 'Method', detail: 'Observe users in their actual workspace (e.g., hospital ward or cockpit) while asking clarifying questions.' },
+            { name: 'Customer Interviews', kind: 'Method', detail: 'Semi-structured 1-on-1 conversations anchored in past behavior to uncover unmet needs and workarounds.' },
+            { name: 'Fly-on-the-wall Observation', kind: 'Method', detail: 'Unobtrusive shadowing without interrupting the task, capturing environmental noise, lighting, and interruptions.' },
+            { name: 'Walk-a-mile Immersion', kind: 'Method', detail: 'Researchers perform the user’s actual task or wear simulation gear (e.g., double gloves, blackout mode) firsthand.' }
+          ]
+        },
+        {
+          id: 'product',
+          branch: 'works',
+          title: 'Product Analysis',
+          path: 'If my design / feature works',
+          summary: 'Evaluate usability, conversion, and perceived effort on prototypes or live features.',
+          items: [
+            { name: 'Paper Prototyping', kind: 'Method', detail: 'Rapid low-cost testing of screen flows with hand-drawn sketches before investing engineering hours.' },
+            { name: 'A/B Testing', kind: 'Method', detail: 'Controlled split experiment comparing two live variants on a single primary conversion or completion metric.' },
+            { name: 'Usability Study', kind: 'Method', detail: 'Task-based evaluation measuring completion rate, error recovery, and time-on-task with think-aloud protocol.' },
+            { name: 'Clickthrough Analysis', kind: 'Metric', detail: 'Tracks where users click, hover, or abandon inside a multi-step funnel or prototype.' },
+            { name: 'Conversion Rate', kind: 'Metric', detail: 'Percentage of users who successfully complete a target workflow or clinical order submission.' },
+            { name: 'CES (Customer Effort Score)', kind: 'Metric', detail: 'Single-question measure of how easy or difficult it was for a user to resolve their task.' },
+            { name: 'SUS (System Usability Scale)', kind: 'Metric', detail: '10-item standardized questionnaire yielding a 0–100 benchmark score (68+ is above average).' }
+          ]
+        },
+        {
+          id: 'quant',
+          branch: 'doing',
+          title: 'Quantitative Instrumentation',
+          path: 'How product is doing -> What users Do',
+          summary: 'Measure real behavioral telemetry at scale across live traffic and attention heatmaps.',
+          items: [
+            { name: 'Google Analytics', kind: 'Tool', detail: 'Tracks pageviews, user cohorts, drop-off funnels, and device/browser distribution at scale.' },
+            { name: 'Benchmarking', kind: 'Method', detail: 'Compare task speed, error rates, and accessibility scores against prior releases or competitors.' },
+            { name: 'Eyetracking', kind: 'Method', detail: 'Measure visual fixation order and scan paths—critical for medical monitors and HMI dashboards.' },
+            { name: 'Churn Rate', kind: 'Metric', detail: 'Rate at which active users or accounts stop returning over a defined period.' },
+            { name: 'Bounce Rate', kind: 'Metric', detail: 'Percentage of sessions that leave after viewing a single page without meaningful interaction.' }
+          ]
+        },
+        {
+          id: 'survey',
+          branch: 'doing',
+          title: 'Survey Study',
+          path: 'What users Say -> Lots of customers',
+          summary: 'Collect structured attitudinal feedback, satisfaction benchmarks, and unmoderated tests at scale.',
+          items: [
+            { name: 'Qualtrics', kind: 'Tool', detail: 'Enterprise survey platform with branching logic, clinical compliance controls, and statistical reporting.' },
+            { name: 'Unmoderated User Testing', kind: 'Method', detail: 'Remote self-guided task sessions recorded asynchronously across a broad sample.' },
+            { name: 'Feedback Survey', kind: 'Method', detail: 'Targeted in-product or post-task questionnaires combining Likert scales with open-ended prompts.' },
+            { name: 'Customer Profiling', kind: 'Method', detail: 'Segment respondents by role, frequency of use, and assistive technology reliance.' },
+            { name: 'Needs Discovery / Assessment', kind: 'Method', detail: 'Quantify which unmet problems occur most frequently and cause the highest severity.' },
+            { name: 'CSAT (Customer Satisfaction)', kind: 'Metric', detail: 'Short-term satisfaction rating immediately following a completed interaction or support touchpoint.' },
+            { name: 'NPS (Net Promoter Score)', kind: 'Metric', detail: 'Long-term loyalty indicator (-100 to +100) measuring likelihood to recommend.' }
+          ]
+        },
+        {
+          id: 'synthesis',
+          branch: 'want',
+          title: 'Qualitative Data Synthesis',
+          path: 'Ok, now what?',
+          summary: 'Turn raw interview notes and observations into shared alignment artifacts and product direction.',
+          items: [
+            { name: 'Stakeholder Mapping', kind: 'Method', detail: 'Visualize decision-makers, clinical influencers, and end-users by influence and alignment.' },
+            { name: 'SWOT Analysis', kind: 'Method', detail: 'Evaluate Strengths, Weaknesses, Opportunities, and Threats across product strategy and market fit.' },
+            { name: 'Empathy Mapping', kind: 'Method', detail: 'Synthesize Says, Thinks, Does, and Feels across interview transcripts into shared team empathy.' },
+            { name: 'Concept Mapping', kind: 'Method', detail: 'Diagram cause-and-effect relationships between system bottlenecks and user pain points.' },
+            { name: 'Customer Journeys', kind: 'Method', detail: 'Chronological map of stages, actions, touchpoints, emotions, and improvement opportunities.' },
+            { name: 'Jobs to be Done (JTBD)', kind: 'Method', detail: 'Frame user motivation around the underlying progress they are trying to achieve, independent of current UI.' },
+            { name: 'Affinity Clustering', kind: 'Method', detail: 'Bottom-up grouping of raw observation notes to let recurring themes emerge organically.' },
+            { name: 'Persona Building', kind: 'Method', detail: 'Distill research clusters into actionable behavioral archetypes for design and engineering.' },
+            { name: '4x4 Matrix', kind: 'Method', detail: 'Plot ideas or pain points on two axes (e.g., Patient Safety Risk vs. Implementation Effort) to prioritize.' }
+          ]
+        }
+      ];
+
+      const clustersEl = document.getElementById('research-clusters');
+      const branchBtns = Array.from(document.querySelectorAll('.branch-btn'));
+      let activeBranch = 'want';
+      let openAllClusters = false;
+
+      function renderResearchClusters() {
+        clustersEl.innerHTML = researchClusters.map((c) => {
+          const isOpen = openAllClusters || c.branch === activeBranch;
+          return `
+            <article class="rounded-md border ${c.branch === activeBranch ? 'border-accent' : 'border-light-outline-variant'} bg-light-surface-container-low overflow-hidden">
+              <button
+                type="button"
+                aria-expanded="${isOpen}"
+                class="cluster-toggle w-full min-h-11 p-gutter-lg text-left flex items-start justify-between gap-gutter-md bg-light-surface hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+              >
+                <div class="flex flex-col gap-1">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent">${c.path}</span>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">${c.title}</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">${c.summary}</p>
+                </div>
+                <span class="material-symbols-outlined text-title-lg text-light-on-surface shrink-0" aria-hidden="true">${isOpen ? 'expand_less' : 'expand_more'}</span>
+              </button>
+
+              <div class="cluster-body p-gutter-lg pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-xs" ${isOpen ? '' : 'hidden'}>
+                ${c.items.map((m) => `
+                  <div class="rounded-sm border border-light-outline-variant bg-light-surface overflow-hidden">
+                    <button
+                      type="button"
+                      aria-expanded="false"
+                      class="method-toggle w-full min-h-11 px-gutter-md py-gutter-xs text-left flex items-center justify-between gap-gutter-sm hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+                    >
+                      <span class="flex flex-wrap items-center gap-gutter-xs">
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg font-bold text-light-on-surface">${m.name}</span>
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-xs py-0.5 rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant">${m.kind}</span>
+                      </span>
+                      <span class="material-symbols-outlined text-title-md text-light-on-surface-variant shrink-0" aria-hidden="true">add</span>
+                    </button>
+                    <div class="px-gutter-md pb-gutter-md pt-gutter-xs border-t border-light-outline-variant bg-light-surface-container-low" hidden>
+                      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">${m.detail}</p>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        clustersEl.querySelectorAll('.cluster-toggle').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const expanded = btn.getAttribute('aria-expanded') === 'true';
+            btn.setAttribute('aria-expanded', String(!expanded));
+            btn.nextElementSibling.hidden = expanded;
+            btn.querySelector('.material-symbols-outlined').textContent = expanded ? 'expand_more' : 'expand_less';
+          });
+        });
+
+        clustersEl.querySelectorAll('.method-toggle').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const expanded = btn.getAttribute('aria-expanded') === 'true';
+            btn.setAttribute('aria-expanded', String(!expanded));
+            btn.nextElementSibling.hidden = expanded;
+            btn.querySelector('.material-symbols-outlined').textContent = expanded ? 'add' : 'remove';
+          });
+        });
+      }
+
+      renderResearchClusters();
+
+      branchBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeBranch = btn.dataset.branch;
+          openAllClusters = false;
+          branchBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-expanded', String(active));
+            b.classList.toggle('border-2', active);
+            b.classList.toggle('border-accent', active);
+            b.classList.toggle('border', !active);
+            b.classList.toggle('border-light-outline-variant', !active);
+          });
+          renderResearchClusters();
+          announce(`Highlighted ${btn.textContent.trim()} branch`);
+        });
+      });
+
+      document.getElementById('research-toggle-all').addEventListener('click', (e) => {
+        openAllClusters = !openAllClusters;
+        e.currentTarget.textContent = openAllClusters ? 'Collapse Other Branches' : 'Open All Clusters';
+        renderResearchClusters();
+        announce(openAllClusters ? 'Opened all research method clusters.' : 'Collapsed non-selected branches.');
+      });
+
+      // 3. Interview Reframer Tabs
+      const ivTabs = Array.from(document.querySelectorAll('.iv-tab'));
+      const ivData = {
+        discovery: {
+          avoid: '“Would you use an AI assistant if we added it to the dashboard?”',
+          avoidWhy: 'Users politely say yes to hypothetical future features, producing false-positive validation.',
+          ask: '“Walk me through the last time you had to pull that report—where did you get stuck?”',
+          askWhy: 'Anchoring on a specific recent memory reveals actual workarounds, tools, and emotional friction.'
+        },
+        usability: {
+          avoid: '“Do you see the Save button in the top-right corner? Go ahead and click it.”',
+          avoidWhy: 'Pointing out UI elements masks discoverability failures and invalidates the task.',
+          ask: '“How would you keep your changes from here? Talk aloud as you look.”',
+          askWhy: 'Neutral task framing tests whether visual hierarchy and labels work without coaching.'
+        },
+        hiring: {
+          avoid: '“What is your favorite design trend right now?”',
+          avoidWhy: 'Surface-level preference questions do not measure systems thinking or stakeholder leadership.',
+          ask: '“Tell me about a time engineering or PM pushed back on an accessibility or UX fix—how did you resolve it?”',
+          askWhy: 'Behavioral STAR questions reveal trade-off judgment, influence, and craft rigor.'
+        }
+      };
+
+      ivTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const key = tab.dataset.iv;
+          ivTabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.classList.toggle('bg-light-primary', active);
+            t.classList.toggle('text-light-on-primary', active);
+            t.classList.toggle('text-light-on-surface', !active);
+          });
+          const d = ivData[key];
+          document.getElementById('iv-avoid').textContent = d.avoid;
+          document.getElementById('iv-avoid-why').textContent = d.avoidWhy;
+          document.getElementById('iv-ask').textContent = d.ask;
+          document.getElementById('iv-ask-why').textContent = d.askWhy;
+          announce(`Switched interview guide to ${tab.textContent.trim()}`);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

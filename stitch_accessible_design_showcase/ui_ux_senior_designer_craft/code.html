@@ -1,0 +1,663 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI, UX &amp; Senior Designer Craft — Inclusive by Design</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#1D4ED8',
+        'on-accent': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#690005',
+        'swatch-black': '#000000',
+        'swatch-white': '#FFFFFF',
+        'swatch-grey': '#52525B',
+        'swatch-red': '#B91C1C',
+        'swatch-blue': '#1D4ED8',
+        'swatch-green': '#15803D',
+        'swatch-yellow': '#A16207',
+        'swatch-purple': '#7E22CE',
+        'light-primary': '#000000',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B1B1E',
+        'light-on-primary-container': '#F3F0F4',
+        'light-secondary': '#47464A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E4E1E6',
+        'light-on-secondary-container': '#1B1B1E',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#111111',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#111111',
+        'light-surface-container-low': '#F8F8F8',
+        'light-surface-container': '#F1F1F1',
+        'light-surface-container-high': '#E5E5E5',
+        'light-on-surface-variant': '#47464A',
+        'light-outline': '#5F5E61',
+        'light-outline-variant': '#D4D4D8',
+        'dark-primary': '#FFFFFF',
+        'dark-on-primary': '#000000',
+        'dark-primary-container': '#27272A',
+        'dark-on-primary-container': '#F4F4F5',
+        'dark-secondary': '#C8C5CA',
+        'dark-on-secondary': '#1B1B1E',
+        'dark-secondary-container': '#303033',
+        'dark-on-secondary-container': '#E4E1E6',
+        'dark-background': '#141313',
+        'dark-on-background': '#F4F4F5',
+        'dark-surface': '#141313',
+        'dark-on-surface': '#F4F4F5',
+        'dark-surface-container-low': '#1C1B1C',
+        'dark-surface-container': '#201F20',
+        'dark-surface-container-high': '#2B2A2A',
+        'dark-on-surface-variant': '#C8C5CA',
+        'dark-outline': '#919095',
+        'dark-outline-variant': '#3F3F46',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Libre Baskerville"', 'sans-serif'],
+        'headline': ['"Libre Baskerville"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-surface text-light-on-surface font-body antialiased selection:bg-accent selection:text-on-accent" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div id="global-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-gutter-md focus:py-gutter-sm focus:bg-light-primary focus:text-light-on-primary focus:rounded-sm focus:font-label focus:text-label-lg focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-accent">
+    Skip to main content
+  </a>
+
+  <!-- Shared Editorial Header -->
+  <header class="border-b border-light-outline-variant bg-light-surface">
+    <div class="max-w-6xl mx-auto px-page-margin py-gutter-lg">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-lg border-b border-light-outline-variant">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg font-bold tracking-tight text-light-on-surface mr-gutter-xs">
+            INCLUSIVE BY DESIGN
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm border border-light-outline bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="mono-sm">WCAG 2.2 AA</span>
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+            <span data-design-text-token="mono-sm">Senior Craft Field Guide</span>
+          </span>
+        </div>
+
+        <a href="../inclusive-by-design/InclusiveByDesign.html" class="inline-flex items-center justify-center gap-gutter-xs min-h-11 px-gutter-md py-gutter-sm rounded-full bg-light-surface text-light-on-surface font-label text-label-lg border border-light-outline hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Accessibility Showcase</span>
+        </a>
+      </div>
+
+      <!-- Cross-Page Navigation -->
+      <nav aria-label="Knowledge series pages" class="py-gutter-md border-b border-light-outline-variant">
+        <ul class="flex flex-wrap items-center gap-gutter-lg">
+          <li>
+            <a href="../inclusive-by-design/InclusiveByDesign.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">Accessibility Showcase</span>
+            </a>
+          </li>
+          <li>
+            <a href="UxUiSeniorCraft.html" aria-current="page" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface underline underline-offset-8 decoration-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">UI / UX Senior Craft</span>
+            </a>
+          </li>
+          <li>
+            <a href="../hmi-human-factors/HmiHumanFactors.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">HMI &amp; Human Factors</span>
+            </a>
+          </li>
+          <li>
+            <a href="../ibm-design-thinking/IbmDesignThinking.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">IBM Design Thinking</span>
+            </a>
+          </li>
+          <li>
+            <a href="../design-system-showcase/DesignSystemShowcase.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">Design System</span>
+            </a>
+          </li>
+          <li>
+            <a href="../medical-ux/MedicalUx.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">Medical UX</span>
+            </a>
+          </li>
+          <li>
+            <a href="../ux-interviews-research/UxInterviewsResearch.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">Interviews &amp; Flowcharts</span>
+            </a>
+          </li>
+          <li>
+            <a href="../skills-toolchain/SkillsToolchain.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">Skills &amp; Toolchain</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Editorial Hero -->
+      <div class="py-gutter-xl md:py-section max-w-3xl">
+        <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface tracking-tight text-balance mb-gutter-md">
+          UI, UX &amp; Senior Designer Craft
+        </h1>
+        <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface-variant text-pretty mb-gutter-lg">
+          Quantitative laws of interaction, heuristic inspection, and systems-level trade-offs for senior product designers.
+        </p>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface max-w-prose text-pretty">
+          Senior product design moves beyond visual polish into measurable human performance: reducing decision latency, protecting working memory, governing design systems, and resolving architectural trade-offs with engineering and product leadership.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="focus:outline-none">
+
+    <!-- Section 1: Interactive Laws of UX Lab -->
+    <section aria-labelledby="laws-heading" class="border-b border-light-outline-variant py-gutter-xl md:py-section bg-light-surface-container-low">
+      <div class="max-w-6xl mx-auto px-page-margin">
+        <div class="max-w-2xl mb-gutter-xl">
+          <h2 id="laws-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface mb-gutter-sm">
+            Interactive Laws of UX Lab
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Adjust the parameters below to observe how target geometry and choice count govern human motor speed and cognitive latency.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- Fitts's Law Calculator -->
+          <article class="p-gutter-lg rounded-md border border-light-outline-variant bg-light-surface flex flex-col gap-gutter-md h-full">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Fitts’s Law Simulator</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Index of Difficulty: <code class="font-mono text-mono-sm">ID = log2(2D / W)</code>
+                </p>
+              </div>
+              <span id="fitts-id-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-sm border border-light-outline bg-light-surface-container-low text-light-on-surface tabular-nums">
+                ID: 4.00 bits
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="fitts-distance" class="font-label text-label-sm text-light-on-surface">
+                  <span data-design-text-token="label-sm">Cursor Distance (D):</span>
+                  <span id="fitts-d-val" class="font-mono text-mono-sm tabular-nums">320px</span>
+                </label>
+                <input id="fitts-distance" type="range" min="80" max="640" step="16" value="320" class="w-full accent-accent">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="fitts-width" class="font-label text-label-sm text-light-on-surface">
+                  <span data-design-text-token="label-sm">Target Width (W):</span>
+                  <span id="fitts-w-val" class="font-mono text-mono-sm tabular-nums">44px</span>
+                </label>
+                <input id="fitts-width" type="range" min="16" max="120" step="4" value="44" class="w-full accent-accent">
+              </div>
+            </div>
+
+            <!-- Live Target Preview -->
+            <div class="p-gutter-md rounded-sm border border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-3 h-3 rounded-full bg-light-primary inline-block" aria-hidden="true"></span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Start</span>
+              </div>
+              <div class="flex-1 border-t border-dashed border-light-outline"></div>
+              <button id="fitts-target-btn" type="button" style="width: 44px;" class="min-h-11 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                <span data-design-text-token="label-sm">Hit</span>
+              </button>
+            </div>
+
+            <p id="fitts-verdict" data-design-text-token="label-sm" class="font-label text-label-sm text-success mt-auto pt-gutter-sm border-t border-light-outline-variant">
+              WCAG 2.5.5 / 2.5.8 Compliant: 44px target meets comfortable touch ergonomics.
+            </p>
+          </article>
+
+          <!-- Hick's Law Choice Latency Lab -->
+          <article class="p-gutter-lg rounded-md border border-light-outline-variant bg-light-surface flex flex-col gap-gutter-md h-full">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Hick’s Law &amp; Miller’s Chunking</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Reaction Time: <code class="font-mono text-mono-sm">RT = a + b * log2(n + 1)</code>
+                </p>
+              </div>
+              <span id="hicks-rt-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-sm border border-light-outline bg-light-surface-container-low text-light-on-surface tabular-nums">
+                ~460 ms
+              </span>
+            </div>
+
+            <div role="group" aria-label="Select number of menu choices" class="flex flex-wrap gap-gutter-sm">
+              <button type="button" data-hicks-n="3" aria-pressed="true" class="hicks-btn min-h-11 px-gutter-md rounded-sm border border-light-primary bg-light-primary text-light-on-primary font-label text-label-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+                3 Choices (Focused)
+              </button>
+              <button type="button" data-hicks-n="7" aria-pressed="false" class="hicks-btn min-h-11 px-gutter-md rounded-sm border border-light-outline bg-light-surface text-light-on-surface font-label text-label-sm hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+                7 Choices (Miller Limit)
+              </button>
+              <button type="button" data-hicks-n="16" aria-pressed="false" class="hicks-btn min-h-11 px-gutter-md rounded-sm border border-light-outline bg-light-surface text-light-on-surface font-label text-label-sm hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+                16 Choices (Uncategorized)
+              </button>
+            </div>
+
+            <div id="hicks-preview-grid" class="grid grid-cols-3 gap-gutter-xs p-gutter-md rounded-sm border border-light-outline-variant bg-light-surface-container-low">
+              <span class="px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm text-center">Overview</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm text-center">Metrics</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm text-center">Settings</span>
+            </div>
+
+            <p id="hicks-guidance" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant mt-auto pt-gutter-sm border-t border-light-outline-variant">
+              Low cognitive friction: 3 primary actions fit comfortably in working memory with minimal visual scan.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Nielsen's 10 Heuristics Interactive Matrix -->
+    <section aria-labelledby="heuristics-heading" class="border-b border-light-outline-variant py-gutter-xl md:py-section bg-light-surface">
+      <div class="max-w-6xl mx-auto px-page-margin">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+          <div class="max-w-2xl">
+            <h2 id="heuristics-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface mb-gutter-sm">
+              Usability Heuristics &amp; Failure Modes
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Filter by category to inspect how senior designers diagnose heuristic violations and ship durable fixes.
+            </p>
+          </div>
+          <div role="tablist" aria-label="Filter heuristics" class="inline-flex flex-wrap gap-gutter-xs p-1 rounded-full border border-light-outline-variant bg-light-surface-container-low">
+            <button type="button" role="tab" aria-selected="true" data-hfilter="all" class="heuristic-filter min-h-11 px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">All</button>
+            <button type="button" role="tab" aria-selected="false" data-hfilter="feedback" class="heuristic-filter min-h-11 px-gutter-md rounded-full text-light-on-surface font-label text-label-sm hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Feedback</button>
+            <button type="button" role="tab" aria-selected="false" data-hfilter="control" class="heuristic-filter min-h-11 px-gutter-md rounded-full text-light-on-surface font-label text-label-sm hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">User Control</button>
+            <button type="button" role="tab" aria-selected="false" data-hfilter="prevention" class="heuristic-filter min-h-11 px-gutter-md rounded-full text-light-on-surface font-label text-label-sm hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Error Prevention</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+          <article data-hcat="feedback" class="heuristic-card p-gutter-lg rounded-md border border-light-outline-variant bg-light-surface flex flex-col gap-gutter-sm h-full">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">1. Visibility of System Status</h3>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-sm border border-light-outline-variant bg-light-surface-container-low">Feedback</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              <strong>Failure mode:</strong> Silent async saves or spinners without progress context leave users clicking twice.
+            </p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface mt-auto pt-gutter-sm border-t border-light-outline-variant">
+              <strong>Senior fix:</strong> Optimistic UI paired with <code class="font-mono text-mono-sm">aria-live=&#34;polite&#34;</code> status and clear retry states.
+            </p>
+          </article>
+
+          <article data-hcat="control" class="heuristic-card p-gutter-lg rounded-md border border-light-outline-variant bg-light-surface flex flex-col gap-gutter-sm h-full">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">3. User Control &amp; Freedom</h3>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-sm border border-light-outline-variant bg-light-surface-container-low">User Control</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              <strong>Failure mode:</strong> Trapping users in multi-step wizards with no Undo or Back preservation.
+            </p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface mt-auto pt-gutter-sm border-t border-light-outline-variant">
+              <strong>Senior fix:</strong> Reversible actions (Undo toast) over disruptive confirmation dialogs wherever safe.
+            </p>
+          </article>
+
+          <article data-hcat="prevention" class="heuristic-card p-gutter-lg rounded-md border border-light-outline-variant bg-light-surface flex flex-col gap-gutter-sm h-full">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">5. Error Prevention</h3>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-sm border border-light-outline-variant bg-light-surface-container-low">Error Prevention</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              <strong>Failure mode:</strong> Relying on post-submit red error text for predictable formatting or destructive slips.
+            </p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface mt-auto pt-gutter-sm border-t border-light-outline-variant">
+              <strong>Senior fix:</strong> Constrain inputs with smart defaults, inline format hints, and typed confirmation for irreversible deletes.
+            </p>
+          </article>
+
+          <article data-hcat="feedback" class="heuristic-card p-gutter-lg rounded-md border border-light-outline-variant bg-light-surface flex flex-col gap-gutter-sm h-full">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">6. Recognition Rather Than Recall</h3>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-sm border border-light-outline-variant bg-light-surface-container-low">Feedback</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              <strong>Failure mode:</strong> Icon-only toolbars or cryptic internal codes forcing users to memorize meanings.
+            </p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface mt-auto pt-gutter-sm border-t border-light-outline-variant">
+              <strong>Senior fix:</strong> Visible labels on primary actions, persistent context headers, and scannable recent-item lists.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Senior Designer Trade-Off Simulator -->
+    <section aria-labelledby="tradeoffs-heading" class="border-b border-light-outline-variant py-gutter-xl md:py-section bg-light-surface-container-low">
+      <div class="max-w-6xl mx-auto px-page-margin">
+        <div class="max-w-2xl mb-gutter-xl">
+          <h2 id="tradeoffs-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface mb-gutter-sm">
+            Senior Craft: Systems &amp; Trade-Offs
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Select a real-world product dilemma to compare tactical vs. systems-level leadership responses.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-sm" role="tablist" aria-label="Senior design dilemmas">
+            <button type="button" role="tab" aria-selected="true" data-dilemma="ds" class="dilemma-tab text-left p-gutter-md rounded-md border border-light-primary bg-light-surface text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+              <span data-design-text-token="title-md" class="font-title text-title-md block">Design System vs. Feature Velocity</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">PM asks for a custom one-off pattern before launch</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-dilemma="a11y" class="dilemma-tab text-left p-gutter-md rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+              <span data-design-text-token="title-md" class="font-title text-title-md block">Accessibility Debt vs. Ship Date</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Engineering flags keyboard traps late in sprint</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-dilemma="research" class="dilemma-tab text-left p-gutter-md rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+              <span data-design-text-token="title-md" class="font-title text-title-md block">High Ambiguity &amp; Stakeholder Alignment</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Three teams disagree on the core user workflow</span>
+            </button>
+          </div>
+
+          <article id="dilemma-detail" class="lg:col-span-7 p-gutter-xl rounded-md border border-light-outline-variant bg-light-surface flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+              <h3 id="dilemma-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
+                Design System vs. Feature Velocity
+              </h3>
+              <span id="dilemma-tag" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-sm border border-light-outline bg-light-surface-container-low">
+                Governance
+              </span>
+            </div>
+            <p id="dilemma-junior" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              <strong>Common trap:</strong> Either rigidly blocking the team with process or silently detaching components, creating permanent UI drift.
+            </p>
+            <p id="dilemma-senior" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+              <strong>Senior approach:</strong> Compose 80% from existing tokens, isolate the novel 20% as a documented experiment with an explicit graduation or deprecation date after post-launch telemetry.
+            </p>
+            <div class="p-gutter-md rounded-sm border border-light-outline-variant bg-light-surface-container-low">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface block mb-1">Key Deliverable</span>
+              <span id="dilemma-artifact" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">
+                Tokenized spec + 1-page RFC with adoption criteria &amp; accessibility checklist.
+              </span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Shared Editorial Footer -->
+  <footer class="bg-light-surface pt-gutter-xl pb-24">
+    <div class="max-w-6xl mx-auto px-page-margin">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-light-outline-variant">
+        <div class="md:col-span-6 flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Inclusive by Design — Knowledge Series</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Built with the shared WCAG 2.2 AA design system, semantic HTML5 landmarks, and keyboard-first interactive demonstrations.
+          </p>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Explore</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant">
+            <li><a href="../inclusive-by-design/InclusiveByDesign.html" class="text-accent hover:underline">Accessibility Showcase</a></li>
+            <li><a href="../hmi-human-factors/HmiHumanFactors.html" class="text-accent hover:underline">HMI &amp; Human Factors</a></li>
+            <li><a href="../ibm-design-thinking/IbmDesignThinking.html" class="text-accent hover:underline">IBM Design Thinking</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Contact</h3>
+          <a href="mailto:samdimmortal@gmail.com" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent hover:underline break-all">samdimmortal@gmail.com</a>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Hosted on GitHub Pages.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const live = document.getElementById('global-live-region');
+      function announce(msg) {
+        live.textContent = '';
+        setTimeout(() => { live.textContent = msg; }, 50);
+      }
+
+      // 1. Fitts's Law Simulator
+      const dSlider = document.getElementById('fitts-distance');
+      const wSlider = document.getElementById('fitts-width');
+      const dVal = document.getElementById('fitts-d-val');
+      const wVal = document.getElementById('fitts-w-val');
+      const idBadge = document.getElementById('fitts-id-badge');
+      const targetBtn = document.getElementById('fitts-target-btn');
+      const verdict = document.getElementById('fitts-verdict');
+
+      function updateFitts() {
+        const D = Number(dSlider.value);
+        const W = Number(wSlider.value);
+        const ID = Math.log2((2 * D) / W);
+        dVal.textContent = `${D}px`;
+        wVal.textContent = `${W}px`;
+        idBadge.textContent = `ID: ${ID.toFixed(2)} bits`;
+        targetBtn.style.width = `${W}px`;
+        if (W >= 44) {
+          verdict.className = 'font-label text-label-sm text-success mt-auto pt-gutter-sm border-t border-light-outline-variant';
+          verdict.textContent = `WCAG 2.5.5 / 2.5.8 Compliant: ${W}px target meets comfortable touch ergonomics.`;
+        } else if (W >= 24) {
+          verdict.className = 'font-label text-label-sm text-light-on-surface-variant mt-auto pt-gutter-sm border-t border-light-outline-variant';
+          verdict.textContent = `Minimum AA (2.5.8): ${W}px passes 24px floor, but 44px+ is recommended for motor accessibility.`;
+        } else {
+          verdict.className = 'font-label text-label-sm text-error mt-auto pt-gutter-sm border-t border-light-outline-variant';
+          verdict.textContent = `Below 24px minimum: ${W}px target increases miss rate and fails WCAG 2.2 Target Size.`;
+        }
+      }
+      dSlider.addEventListener('input', updateFitts);
+      wSlider.addEventListener('input', updateFitts);
+
+      // 2. Hick's Law Lab
+      const hicksBtns = Array.from(document.querySelectorAll('.hicks-btn'));
+      const hicksBadge = document.getElementById('hicks-rt-badge');
+      const hicksGrid = document.getElementById('hicks-preview-grid');
+      const hicksGuide = document.getElementById('hicks-guidance');
+
+      const hicksData = {
+        3: {
+          rt: '~460 ms',
+          items: ['Overview', 'Metrics', 'Settings'],
+          guide: 'Low cognitive friction: 3 primary actions fit comfortably in working memory with minimal visual scan.'
+        },
+        7: {
+          rt: '~610 ms',
+          items: ['Overview', 'Metrics', 'Users', 'Billing', 'Audit', 'Alerts', 'Settings'],
+          guide: 'Upper working-memory limit (Miller 7±2): group related items or add clear visual hierarchy.'
+        },
+        16: {
+          rt: '~790 ms',
+          items: ['Overview', 'Metrics', 'Users', 'Roles', 'Billing', 'Invoices', 'Audit', 'Logs', 'Alerts', 'Webhooks', 'API Keys', 'SSO', 'Themes', 'Exports', 'Help', 'Settings'],
+          guide: 'High decision latency: uncategorized 16-item lists slow scanning by ~70%. Chunk into 3–4 groups.'
+        }
+      };
+
+      hicksBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const n = btn.dataset.hicksN;
+          hicksBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.classList.toggle('bg-light-primary', active);
+            b.classList.toggle('text-light-on-primary', active);
+            b.classList.toggle('border-light-primary', active);
+            b.classList.toggle('bg-light-surface', !active);
+            b.classList.toggle('text-light-on-surface', !active);
+            b.classList.toggle('border-light-outline', !active);
+          });
+          const data = hicksData[n];
+          hicksBadge.textContent = data.rt;
+          hicksGuide.textContent = data.guide;
+          hicksGrid.innerHTML = data.items.map((item) =>
+            `<span class="px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm text-center">${item}</span>`
+          ).join('');
+          announce(`${n} choices selected. Estimated reaction time ${data.rt}.`);
+        });
+      });
+
+      // 3. Heuristic Filters
+      const filterBtns = Array.from(document.querySelectorAll('.heuristic-filter'));
+      const hCards = Array.from(document.querySelectorAll('.heuristic-card'));
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.dataset.hfilter;
+          filterBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-selected', String(active));
+            b.classList.toggle('bg-light-primary', active);
+            b.classList.toggle('text-light-on-primary', active);
+            b.classList.toggle('text-light-on-surface', !active);
+          });
+          hCards.forEach((card) => {
+            if (cat === 'all' || card.dataset.hcat === cat) {
+              card.removeAttribute('hidden');
+            } else {
+              card.setAttribute('hidden', '');
+            }
+          });
+          announce(`Filtered heuristics to ${cat}.`);
+        });
+      });
+
+      // 4. Senior Dilemma Tabs
+      const dilemmaTabs = Array.from(document.querySelectorAll('.dilemma-tab'));
+      const dilemmas = {
+        ds: {
+          title: 'Design System vs. Feature Velocity',
+          tag: 'Governance',
+          junior: '<strong>Common trap:</strong> Either rigidly blocking the team with process or silently detaching components, creating permanent UI drift.',
+          senior: '<strong>Senior approach:</strong> Compose 80% from existing tokens, isolate the novel 20% as a documented experiment with an explicit graduation or deprecation date after post-launch telemetry.',
+          artifact: 'Tokenized spec + 1-page RFC with adoption criteria & accessibility checklist.'
+        },
+        a11y: {
+          title: 'Accessibility Debt vs. Ship Date',
+          tag: 'Risk & Compliance',
+          junior: '<strong>Common trap:</strong> Logging all accessibility bugs as low-priority P3 backlog tickets that never get scheduled.',
+          senior: '<strong>Senior approach:</strong> Triage by blocker severity—keyboard traps and missing form labels are P0 ship-blockers; pair with engineers live to fix semantic HTML in 30 minutes.',
+          artifact: 'Severity-tiered QA gate + keyboard-only smoke test script.'
+        },
+        research: {
+          title: 'High Ambiguity & Stakeholder Alignment',
+          tag: 'Alignment',
+          junior: '<strong>Common trap:</strong> Jumping straight into high-fidelity mockups for three competing opinions.',
+          senior: '<strong>Senior approach:</strong> Facilitate a 45-minute problem-framing playback using low-fidelity flow diagrams, shared success metrics, and explicit non-goals before pixel work.',
+          artifact: 'Problem brief + Hills outcome statement + annotated decision log.'
+        }
+      };
+
+      dilemmaTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const key = tab.dataset.dilemma;
+          dilemmaTabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.classList.toggle('border-light-primary', active);
+            t.classList.toggle('border-light-outline-variant', !active);
+          });
+          const d = dilemmas[key];
+          document.getElementById('dilemma-title').textContent = d.title;
+          document.getElementById('dilemma-tag').textContent = d.tag;
+          document.getElementById('dilemma-junior').innerHTML = d.junior;
+          document.getElementById('dilemma-senior').innerHTML = d.senior;
+          document.getElementById('dilemma-artifact').textContent = d.artifact;
+          announce(`Selected dilemma: ${d.title}`);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

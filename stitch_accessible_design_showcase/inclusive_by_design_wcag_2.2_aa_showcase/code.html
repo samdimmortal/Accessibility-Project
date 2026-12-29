@@ -1,0 +1,1778 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inclusive by Design — WCAG 2.2 AA Accessibility Showcase</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#1D4ED8',
+        'on-accent': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#690005',
+        'swatch-black': '#000000',
+        'swatch-white': '#FFFFFF',
+        'swatch-grey': '#52525B',
+        'swatch-red': '#B91C1C',
+        'swatch-blue': '#1D4ED8',
+        'swatch-green': '#15803D',
+        'swatch-yellow': '#A16207',
+        'swatch-purple': '#7E22CE',
+        'light-primary': '#000000',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B1B1E',
+        'light-on-primary-container': '#F3F0F4',
+        'light-secondary': '#47464A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E4E1E6',
+        'light-on-secondary-container': '#1B1B1E',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#111111',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#111111',
+        'light-surface-container-low': '#F8F8F8',
+        'light-surface-container': '#F1F1F1',
+        'light-surface-container-high': '#E5E5E5',
+        'light-on-surface-variant': '#47464A',
+        'light-outline': '#5F5E61',
+        'light-outline-variant': '#D4D4D8',
+        'dark-primary': '#FFFFFF',
+        'dark-on-primary': '#000000',
+        'dark-primary-container': '#27272A',
+        'dark-on-primary-container': '#F4F4F5',
+        'dark-secondary': '#C8C5CA',
+        'dark-on-secondary': '#1B1B1E',
+        'dark-secondary-container': '#303033',
+        'dark-on-secondary-container': '#E4E1E6',
+        'dark-background': '#141313',
+        'dark-on-background': '#F4F4F5',
+        'dark-surface': '#141313',
+        'dark-on-surface': '#F4F4F5',
+        'dark-surface-container-low': '#1C1B1C',
+        'dark-surface-container': '#201F20',
+        'dark-surface-container-high': '#2B2A2A',
+        'dark-on-surface-variant': '#C8C5CA',
+        'dark-outline': '#919095',
+        'dark-outline-variant': '#3F3F46',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Libre Baskerville"', 'sans-serif'],
+        'headline': ['"Libre Baskerville"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Respect reduced motion globally and in demo mode */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    .reduced-motion-sim *, .reduced-motion-sim *::before, .reduced-motion-sim *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+
+    /* Visual Blackout Mode: covers the visual viewport in pure #000000 while keeping
+       100% of the semantic DOM, focus order, and screen-reader tree intact. */
+    #blackout-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background-color: #000000;
+      pointer-events: none;
+    }
+
+    /* Keep the Visual Experience toggle partially visible above the blackout curtain
+       so sighted visitors know the page is intentionally in blackout mode. */
+    .blackout-toggle-active {
+      position: relative;
+      z-index: 50;
+      opacity: 0.5;
+      background-color: #000000 !important;
+      color: #FFFFFF !important;
+      border-color: #5F5E61 !important;
+    }
+    .blackout-toggle-active:hover,
+    .blackout-toggle-active:focus-visible {
+      opacity: 1;
+    }
+
+    /* Thick blue (#1D4ED8) focus ring for Guided Tour highlighted element */
+    .tour-highlight-ring {
+      outline: 3px solid #1D4ED8 !important;
+      outline-offset: 4px !important;
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] pb-36 bg-light-surface text-light-on-surface font-body antialiased selection:bg-accent selection:text-on-accent" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Pure black visual curtain (hidden by default; active in Visual Blackout Experience) -->
+  <div id="blackout-curtain" hidden aria-hidden="true"></div>
+
+  <!-- Global polite live region for screen reader announcements -->
+  <div id="global-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Visually hidden quick-restore control when Blackout Mode is active -->
+  <div id="blackout-restore-bar" class="sr-only" hidden>
+    <button id="restore-visual-btn" type="button" class="sr-only focus:not-sr-only">
+      Restore Visual Experience (Currently in Visual Blackout Mode)
+    </button>
+  </div>
+
+  <!-- Skip Navigation Link -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-gutter-md focus:py-gutter-sm focus:bg-light-primary focus:text-light-on-primary focus:rounded-sm focus:font-label focus:text-label-lg focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-accent">
+    Skip to main content
+  </a>
+
+  <!-- Header & Introduction -->
+  <header class="border-b border-light-outline-variant bg-light-surface">
+    <div class="max-w-6xl mx-auto px-page-margin py-gutter-lg">
+      <!-- Top utility bar -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-lg border-b border-light-outline-variant">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg font-bold tracking-tight text-light-on-surface mr-gutter-xs">
+            INCLUSIVE BY DESIGN
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm border border-light-outline bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="mono-sm">WCAG 2.2 AA</span>
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+            <span data-design-text-token="mono-sm">Guests: 1,248</span>
+          </span>
+        </div>
+
+        <!-- Header Actions: Take a Guided Tour + Visual Experience Pill -->
+        <div class="flex flex-col items-end gap-gutter-xs">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button id="header-tour-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs min-h-11 px-gutter-md py-gutter-sm rounded-full bg-light-surface text-light-on-surface font-label text-label-lg border border-light-outline transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">explore</span>
+              <span data-design-text-token="label-lg">Take a Guided Tour</span>
+            </button>
+
+            <button id="visual-experience-toggle" type="button" aria-pressed="false" aria-describedby="visual-toggle-hint" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm min-h-11 px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg border border-light-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+              <span id="visual-toggle-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility_off</span>
+              <span data-design-text-token="label-lg">Visual Experience</span>
+            </button>
+          </div>
+          <p id="blackout-subtle-note" hidden class="relative z-50 font-label text-label-sm text-light-on-primary/60">
+            Screen reader active — press Tab or tap the button to restore visuals.
+          </p>
+          <span id="visual-toggle-hint" class="sr-only">
+            Toggle between the full visual interface and Visual Blackout mode. In blackout mode the screen turns completely black while all semantic structure, keyboard navigation, and screen reader content remain active.
+          </span>
+        </div>
+      </div>
+
+      <!-- Cross-Page Knowledge Series Navigation -->
+      <nav aria-label="Knowledge series pages" class="py-gutter-sm border-b border-light-outline-variant">
+        <ul class="flex flex-wrap items-center gap-gutter-lg">
+          <li>
+            <a href="InclusiveByDesign.html" aria-current="page" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface underline underline-offset-8 decoration-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">Accessibility Showcase</span>
+            </a>
+          </li>
+          <li>
+            <a href="../ux-ui-senior-craft/UxUiSeniorCraft.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">UI / UX Senior Craft</span>
+            </a>
+          </li>
+          <li>
+            <a href="../hmi-human-factors/HmiHumanFactors.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">HMI &amp; Human Factors</span>
+            </a>
+          </li>
+          <li>
+            <a href="../ibm-design-thinking/IbmDesignThinking.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">IBM Design Thinking</span>
+            </a>
+          </li>
+          <li>
+            <a href="../design-system-showcase/DesignSystemShowcase.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">Design System</span>
+            </a>
+          </li>
+          <li>
+            <a href="../medical-ux/MedicalUx.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">Medical UX</span>
+            </a>
+          </li>
+          <li>
+            <a href="../ux-interviews-research/UxInterviewsResearch.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">Interviews &amp; Flowcharts</span>
+            </a>
+          </li>
+          <li>
+            <a href="../skills-toolchain/SkillsToolchain.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">Skills &amp; Toolchain</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Primary Section Jump Links -->
+      <nav aria-label="Primary sections" class="py-gutter-sm border-b border-light-outline-variant">
+        <ul class="flex flex-wrap items-center gap-gutter-lg">
+          <li>
+            <a href="#about" class="inline-flex items-center min-h-11 font-label text-label-sm text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-sm">About</span>
+            </a>
+          </li>
+          <li>
+            <a href="#palette" class="inline-flex items-center min-h-11 font-label text-label-sm text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-sm">Colour Palette</span>
+            </a>
+          </li>
+          <li>
+            <a href="#imagery" class="inline-flex items-center min-h-11 font-label text-label-sm text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-sm">Nature Imagery</span>
+            </a>
+          </li>
+          <li>
+            <a href="#playground" class="inline-flex items-center min-h-11 font-label text-label-sm text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-sm">Component Playground</span>
+            </a>
+          </li>
+          <li>
+            <a href="#demonstrations" class="inline-flex items-center min-h-11 font-label text-label-sm text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-sm">Accessibility Labs</span>
+            </a>
+          </li>
+          <li>
+            <a href="#statement" class="inline-flex items-center min-h-11 font-label text-label-sm text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-sm">Accessibility Statement</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Editorial Hero -->
+      <div class="py-gutter-xl md:py-section max-w-3xl">
+        <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface tracking-tight text-balance mb-gutter-md">
+          INCLUSIVE BY DESIGN
+        </h1>
+        <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface-variant text-pretty mb-gutter-lg">
+          An exploration of accessible digital experiences, inclusive interfaces and human-centred interaction.
+        </p>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface max-w-prose text-pretty">
+          Accessibility is not just about what we see, but also how we navigate, understand and interact with digital experiences. Use the Visual Experience control above to turn the screen completely black and test how semantic HTML, landmarks, and keyboard focus sustain the entire interface without sight.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="focus:outline-none">
+
+    <!-- Section 0: About the Project -->
+    <section id="about" aria-labelledby="about-heading" class="border-b border-light-outline-variant py-gutter-xl md:py-section bg-light-surface-container-low">
+      <div class="max-w-6xl mx-auto px-page-margin">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-start">
+          <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+            <h2 id="about-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
+              About the Project
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              A living experiment in separating visual presentation from underlying semantic accessibility.
+            </p>
+          </div>
+          <div class="md:col-span-7 flex flex-col gap-gutter-md">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+              Hosted as a lightweight static site on GitHub Pages, this showcase demonstrates how semantic HTML5 landmarks, logical heading hierarchy, and native interactive primitives create resilient digital experiences without heavy frameworks.
+            </p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              By pairing keyboard ergonomics and WCAG 2.2 AA contrast ratios with the Visual Blackout toggle, the project lets designers and developers verify that every control remains understandable and operable independently of visual styling.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 0.5: How to Navigate Without Sight -->
+    <section id="navigate-without-sight" aria-labelledby="navigate-guide-heading" class="border-b border-light-outline-variant py-gutter-xl md:py-section bg-light-surface">
+      <div class="max-w-6xl mx-auto px-page-margin">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg mb-gutter-xl">
+          <div class="max-w-2xl">
+            <h2 id="navigate-guide-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface mb-gutter-sm">
+              How to Navigate Without Sight
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Use your device’s built-in screen reader or voice control to explore this page while Visual Blackout is active. Select a platform below to highlight its guide.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <div role="tablist" aria-label="Select device platform" class="inline-flex flex-wrap items-center gap-gutter-xs p-1 rounded-full border border-light-outline-variant bg-light-surface-container-low">
+              <button type="button" role="tab" aria-selected="true" data-device-tab="all" class="device-tab min-h-11 px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">All</button>
+              <button type="button" role="tab" aria-selected="false" data-device-tab="mac" class="device-tab min-h-11 px-gutter-md rounded-full text-light-on-surface hover:bg-light-surface-container font-label text-label-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">macOS</button>
+              <button type="button" role="tab" aria-selected="false" data-device-tab="pc" class="device-tab min-h-11 px-gutter-md rounded-full text-light-on-surface hover:bg-light-surface-container font-label text-label-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Windows / PC</button>
+              <button type="button" role="tab" aria-selected="false" data-device-tab="mobile" class="device-tab min-h-11 px-gutter-md rounded-full text-light-on-surface hover:bg-light-surface-container font-label text-label-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Mobile</button>
+            </div>
+            <button id="section-tour-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs min-h-11 px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg border border-light-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_circle</span>
+              <span data-design-text-token="label-lg">Start Interactive Tour</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+          <!-- macOS Card -->
+          <article data-device-card="mac" class="device-card p-gutter-lg rounded-md border border-light-outline-variant bg-light-surface flex flex-col gap-gutter-sm h-full transition-colors duration-state-change">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs text-light-on-surface">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">laptop_mac</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">macOS (VoiceOver)</h3>
+              </div>
+              <kbd class="px-gutter-sm py-0.5 rounded-sm border border-light-outline bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface shrink-0">Cmd + F5</kbd>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Toggle VoiceOver with <code class="font-mono text-mono-sm">Cmd + F5</code>. Press <code class="font-mono text-mono-sm">Ctrl + Option + U</code> to open the Rotor and jump by headings or landmarks.
+            </p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant mt-auto pt-gutter-sm border-t border-light-outline-variant">
+              <strong>Voice Control:</strong> Enable in Accessibility settings, then say “Click Visual Experience” or “Show numbers”.
+            </p>
+          </article>
+
+          <!-- Windows / PC Card -->
+          <article data-device-card="pc" class="device-card p-gutter-lg rounded-md border border-light-outline-variant bg-light-surface flex flex-col gap-gutter-sm h-full transition-colors duration-state-change">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs text-light-on-surface">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">desktop_windows</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Windows / PC (NVDA &amp; Narrator)</h3>
+              </div>
+              <kbd class="px-gutter-sm py-0.5 rounded-sm border border-light-outline bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface shrink-0">Win + Ctrl + Enter</kbd>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Start Narrator with <code class="font-mono text-mono-sm">Win + Ctrl + Enter</code> (or NVDA with <code class="font-mono text-mono-sm">Ctrl + Alt + N</code>). Use <code class="font-mono text-mono-sm">Tab</code> and Arrow keys to move through controls.
+            </p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant mt-auto pt-gutter-sm border-t border-light-outline-variant">
+              <strong>Voice Access:</strong> Say “Voice access wake up”, then “Click” or “Scroll down”.
+            </p>
+          </article>
+
+          <!-- Mobile Card -->
+          <article data-device-card="mobile" class="device-card p-gutter-lg rounded-md border border-light-outline-variant bg-light-surface flex flex-col gap-gutter-sm h-full transition-colors duration-state-change">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs text-light-on-surface">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">smartphone</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Mobile (iOS &amp; Android)</h3>
+              </div>
+              <span class="px-gutter-sm py-0.5 rounded-sm border border-light-outline bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface shrink-0">Triple-click / Vol</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Triple-click the side button for iOS VoiceOver, or hold both Volume keys for Android TalkBack. Swipe right or left to explore and double-tap to activate.
+            </p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant mt-auto pt-gutter-sm border-t border-light-outline-variant">
+              <strong>Voice Control / Access:</strong> Say “Tap Visual Experience” or “Show numbers” for hands-free navigation.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Accessible Colour Palette Showcase -->
+    <section id="palette" aria-labelledby="palette-heading" class="border-b border-light-outline-variant py-gutter-xl md:py-section">
+      <div class="max-w-6xl mx-auto px-page-margin">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+          <div class="max-w-2xl">
+            <h2 id="palette-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface mb-gutter-sm">
+              Accessible Colour Palette
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Eight foundational colours measured against pure black (#000000) and pure white (#FFFFFF). Select any swatch with mouse or keyboard to inspect its exact contrast ratios and WCAG 2.2 AA compliance.
+            </p>
+          </div>
+          <div id="swatch-live-readout" aria-live="polite" class="px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface">
+            Selected: Blue (#1D4ED8) — 6.70:1 on White (AA Pass)
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <!-- Swatch 1: Black -->
+          <button type="button" data-swatch-name="Black" data-swatch-hex="#000000" data-swatch-rgb="rgb(0, 0, 0)" data-swatch-white="21.00:1" data-swatch-black="1.00:1" aria-label="Black, HEX #000000, RGB 0 0 0. Contrast 21.00 to 1 on white (passes normal and large text), 1.00 to 1 on black (fails)." class="swatch-btn text-left flex flex-col h-full rounded-md border border-light-outline-variant bg-light-surface overflow-hidden transition-colors duration-state-change hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <div class="h-24 w-full bg-swatch-black border-b border-light-outline-variant flex items-end p-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-primary bg-swatch-black px-gutter-xs rounded-sm">Aa</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1 w-full">
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Black</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">#000000</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">rgb(0, 0, 0)</span>
+              <dl class="grid grid-cols-2 gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant font-mono text-mono-sm tabular-nums">
+                <div>
+                  <dt class="text-light-on-surface-variant">vs White</dt>
+                  <dd class="text-light-on-surface font-bold">21.00:1</dd>
+                </div>
+                <div>
+                  <dt class="text-light-on-surface-variant">vs Black</dt>
+                  <dd class="text-light-on-surface">1.00:1</dd>
+                </div>
+              </dl>
+              <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs mt-auto">
+                <span class="inline-flex items-center gap-1 px-gutter-xs py-0.5 rounded-sm bg-success text-on-success font-label text-label-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">check</span>
+                  <span>Normal AA (White)</span>
+                </span>
+                <span class="inline-flex items-center gap-1 px-gutter-xs py-0.5 rounded-sm bg-success text-on-success font-label text-label-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">check</span>
+                  <span>Large AA (White)</span>
+                </span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Swatch 2: White -->
+          <button type="button" data-swatch-name="White" data-swatch-hex="#FFFFFF" data-swatch-rgb="rgb(255, 255, 255)" data-swatch-white="1.00:1" data-swatch-black="21.00:1" aria-label="White, HEX #FFFFFF, RGB 255 255 255. Contrast 1.00 to 1 on white (fails), 21.00 to 1 on black (passes normal and large text)." class="swatch-btn text-left flex flex-col h-full rounded-md border border-light-outline-variant bg-light-surface overflow-hidden transition-colors duration-state-change hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <div class="h-24 w-full bg-swatch-white border-b border-light-outline-variant flex items-end p-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface bg-swatch-white px-gutter-xs rounded-sm">Aa</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1 w-full">
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">White</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">#FFFFFF</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">rgb(255, 255, 255)</span>
+              <dl class="grid grid-cols-2 gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant font-mono text-mono-sm tabular-nums">
+                <div>
+                  <dt class="text-light-on-surface-variant">vs White</dt>
+                  <dd class="text-light-on-surface">1.00:1</dd>
+                </div>
+                <div>
+                  <dt class="text-light-on-surface-variant">vs Black</dt>
+                  <dd class="text-light-on-surface font-bold">21.00:1</dd>
+                </div>
+              </dl>
+              <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs mt-auto">
+                <span class="inline-flex items-center gap-1 px-gutter-xs py-0.5 rounded-sm bg-success text-on-success font-label text-label-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">check</span>
+                  <span>Normal AA (Black)</span>
+                </span>
+                <span class="inline-flex items-center gap-1 px-gutter-xs py-0.5 rounded-sm bg-success text-on-success font-label text-label-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">check</span>
+                  <span>Large AA (Black)</span>
+                </span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Swatch 3: Grey -->
+          <button type="button" data-swatch-name="Grey" data-swatch-hex="#52525B" data-swatch-rgb="rgb(82, 82, 91)" data-swatch-white="7.73:1" data-swatch-black="2.72:1" aria-label="Grey, HEX #52525B, RGB 82 82 91. Contrast 7.73 to 1 on white (passes normal and large text), 2.72 to 1 on black (fails)." class="swatch-btn text-left flex flex-col h-full rounded-md border border-light-outline-variant bg-light-surface overflow-hidden transition-colors duration-state-change hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <div class="h-24 w-full bg-swatch-grey border-b border-light-outline-variant flex items-end p-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-primary px-gutter-xs rounded-sm">Aa</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1 w-full">
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Grey</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">#52525B</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">rgb(82, 82, 91)</span>
+              <dl class="grid grid-cols-2 gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant font-mono text-mono-sm tabular-nums">
+                <div>
+                  <dt class="text-light-on-surface-variant">vs White</dt>
+                  <dd class="text-light-on-surface font-bold">7.73:1</dd>
+                </div>
+                <div>
+                  <dt class="text-light-on-surface-variant">vs Black</dt>
+                  <dd class="text-light-on-surface">2.72:1</dd>
+                </div>
+              </dl>
+              <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs mt-auto">
+                <span class="inline-flex items-center gap-1 px-gutter-xs py-0.5 rounded-sm bg-success text-on-success font-label text-label-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">check</span>
+                  <span>Normal AA (White)</span>
+                </span>
+                <span class="inline-flex items-center gap-1 px-gutter-xs py-0.5 rounded-sm bg-error-container text-on-error-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">close</span>
+                  <span>Fail on Black</span>
+                </span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Swatch 4: Red -->
+          <button type="button" data-swatch-name="Red" data-swatch-hex="#B91C1C" data-swatch-rgb="rgb(185, 28, 28)" data-swatch-white="6.47:1" data-swatch-black="3.24:1" aria-label="Red, HEX #B91C1C, RGB 185 28 28. Contrast 6.47 to 1 on white (passes normal and large text), 3.24 to 1 on black (passes large text only)." class="swatch-btn text-left flex flex-col h-full rounded-md border border-light-outline-variant bg-light-surface overflow-hidden transition-colors duration-state-change hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <div class="h-24 w-full bg-swatch-red border-b border-light-outline-variant flex items-end p-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-primary px-gutter-xs rounded-sm">Aa</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1 w-full">
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Red</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">#B91C1C</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">rgb(185, 28, 28)</span>
+              <dl class="grid grid-cols-2 gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant font-mono text-mono-sm tabular-nums">
+                <div>
+                  <dt class="text-light-on-surface-variant">vs White</dt>
+                  <dd class="text-light-on-surface font-bold">6.47:1</dd>
+                </div>
+                <div>
+                  <dt class="text-light-on-surface-variant">vs Black</dt>
+                  <dd class="text-light-on-surface font-bold">3.24:1</dd>
+                </div>
+              </dl>
+              <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs mt-auto">
+                <span class="inline-flex items-center gap-1 px-gutter-xs py-0.5 rounded-sm bg-success text-on-success font-label text-label-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">check</span>
+                  <span>Normal AA (White)</span>
+                </span>
+                <span class="inline-flex items-center gap-1 px-gutter-xs py-0.5 rounded-sm bg-success text-on-success font-label text-label-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">check</span>
+                  <span>Large AA (Black)</span>
+                </span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Swatch 5: Blue -->
+          <button type="button" data-swatch-name="Blue" data-swatch-hex="#1D4ED8" data-swatch-rgb="rgb(29, 78, 216)" data-swatch-white="6.70:1" data-swatch-black="3.13:1" aria-label="Blue, HEX #1D4ED8, RGB 29 78 216. Contrast 6.70 to 1 on white (passes normal and large text), 3.13 to 1 on black (passes large text only)." class="swatch-btn text-left flex flex-col h-full rounded-md border border-light-outline-variant bg-light-surface overflow-hidden transition-colors duration-state-change hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <div class="h-24 w-full bg-swatch-blue border-b border-light-outline-variant flex items-end p-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-primary px-gutter-xs rounded-sm">Aa</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1 w-full">
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Blue</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">#1D4ED8</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">rgb(29, 78, 216)</span>
+              <dl class="grid grid-cols-2 gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant font-mono text-mono-sm tabular-nums">
+                <div>
+                  <dt class="text-light-on-surface-variant">vs White</dt>
+                  <dd class="text-light-on-surface font-bold">6.70:1</dd>
+                </div>
+                <div>
+                  <dt class="text-light-on-surface-variant">vs Black</dt>
+                  <dd class="text-light-on-surface font-bold">3.13:1</dd>
+                </div>
+              </dl>
+              <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs mt-auto">
+                <span class="inline-flex items-center gap-1 px-gutter-xs py-0.5 rounded-sm bg-success text-on-success font-label text-label-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">check</span>
+                  <span>Normal AA (White)</span>
+                </span>
+                <span class="inline-flex items-center gap-1 px-gutter-xs py-0.5 rounded-sm bg-success text-on-success font-label text-label-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">check</span>
+                  <span>Large AA (Black)</span>
+                </span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Swatch 6: Green -->
+          <button type="button" data-swatch-name="Green" data-swatch-hex="#15803D" data-swatch-rgb="rgb(21, 128, 61)" data-swatch-white="5.02:1" data-swatch-black="4.18:1" aria-label="Green, HEX #15803D, RGB 21 128 61. Contrast 5.02 to 1 on white (passes normal and large text), 4.18 to 1 on black (passes large text only)." class="swatch-btn text-left flex flex-col h-full rounded-md border border-light-outline-variant bg-light-surface overflow-hidden transition-colors duration-state-change hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <div class="h-24 w-full bg-swatch-green border-b border-light-outline-variant flex items-end p-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-primary px-gutter-xs rounded-sm">Aa</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1 w-full">
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Green</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">#15803D</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">rgb(21, 128, 61)</span>
+              <dl class="grid grid-cols-2 gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant font-mono text-mono-sm tabular-nums">
+                <div>
+                  <dt class="text-light-on-surface-variant">vs White</dt>
+                  <dd class="text-light-on-surface font-bold">5.02:1</dd>
+                </div>
+                <div>
+                  <dt class="text-light-on-surface-variant">vs Black</dt>
+                  <dd class="text-light-on-surface font-bold">4.18:1</dd>
+                </div>
+              </dl>
+              <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs mt-auto">
+                <span class="inline-flex items-center gap-1 px-gutter-xs py-0.5 rounded-sm bg-success text-on-success font-label text-label-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">check</span>
+                  <span>Normal AA (White)</span>
+                </span>
+                <span class="inline-flex items-center gap-1 px-gutter-xs py-0.5 rounded-sm bg-success text-on-success font-label text-label-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">check</span>
+                  <span>Large AA (Black)</span>
+                </span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Swatch 7: Yellow -->
+          <button type="button" data-swatch-name="Yellow" data-swatch-hex="#A16207" data-swatch-rgb="rgb(161, 98, 7)" data-swatch-white="4.93:1" data-swatch-black="4.26:1" aria-label="Yellow, HEX #A16207, RGB 161 98 7. Contrast 4.93 to 1 on white (passes normal and large text), 4.26 to 1 on black (passes large text only)." class="swatch-btn text-left flex flex-col h-full rounded-md border border-light-outline-variant bg-light-surface overflow-hidden transition-colors duration-state-change hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <div class="h-24 w-full bg-swatch-yellow border-b border-light-outline-variant flex items-end p-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-primary px-gutter-xs rounded-sm">Aa</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1 w-full">
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Yellow</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">#A16207</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">rgb(161, 98, 7)</span>
+              <dl class="grid grid-cols-2 gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant font-mono text-mono-sm tabular-nums">
+                <div>
+                  <dt class="text-light-on-surface-variant">vs White</dt>
+                  <dd class="text-light-on-surface font-bold">4.93:1</dd>
+                </div>
+                <div>
+                  <dt class="text-light-on-surface-variant">vs Black</dt>
+                  <dd class="text-light-on-surface font-bold">4.26:1</dd>
+                </div>
+              </dl>
+              <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs mt-auto">
+                <span class="inline-flex items-center gap-1 px-gutter-xs py-0.5 rounded-sm bg-success text-on-success font-label text-label-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">check</span>
+                  <span>Normal AA (White)</span>
+                </span>
+                <span class="inline-flex items-center gap-1 px-gutter-xs py-0.5 rounded-sm bg-success text-on-success font-label text-label-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">check</span>
+                  <span>Large AA (Black)</span>
+                </span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Swatch 8: Purple -->
+          <button type="button" data-swatch-name="Purple" data-swatch-hex="#7E22CE" data-swatch-rgb="rgb(126, 34, 206)" data-swatch-white="6.98:1" data-swatch-black="3.01:1" aria-label="Purple, HEX #7E22CE, RGB 126 34 206. Contrast 6.98 to 1 on white (passes normal and large text), 3.01 to 1 on black (passes large text only)." class="swatch-btn text-left flex flex-col h-full rounded-md border border-light-outline-variant bg-light-surface overflow-hidden transition-colors duration-state-change hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <div class="h-24 w-full bg-swatch-purple border-b border-light-outline-variant flex items-end p-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-primary px-gutter-xs rounded-sm">Aa</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1 w-full">
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Purple</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">#7E22CE</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">rgb(126, 34, 206)</span>
+              <dl class="grid grid-cols-2 gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant font-mono text-mono-sm tabular-nums">
+                <div>
+                  <dt class="text-light-on-surface-variant">vs White</dt>
+                  <dd class="text-light-on-surface font-bold">6.98:1</dd>
+                </div>
+                <div>
+                  <dt class="text-light-on-surface-variant">vs Black</dt>
+                  <dd class="text-light-on-surface font-bold">3.01:1</dd>
+                </div>
+              </dl>
+              <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs mt-auto">
+                <span class="inline-flex items-center gap-1 px-gutter-xs py-0.5 rounded-sm bg-success text-on-success font-label text-label-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">check</span>
+                  <span>Normal AA (White)</span>
+                </span>
+                <span class="inline-flex items-center gap-1 px-gutter-xs py-0.5 rounded-sm bg-success text-on-success font-label text-label-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">check</span>
+                  <span>Large AA (Black)</span>
+                </span>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Nature Imagery -->
+    <section id="imagery" aria-labelledby="imagery-heading" class="border-b border-light-outline-variant py-gutter-xl md:py-section bg-light-surface-container-low">
+      <div class="max-w-6xl mx-auto px-page-margin">
+        <div class="max-w-2xl mb-gutter-lg">
+          <h2 id="imagery-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface mb-gutter-sm">
+            Meaningful Alternative Text
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Informative photography requires concise, descriptive alternative text that conveys the scene&#39;s purpose and mood without repeating filenames. Decorative icons across this page carry empty <code class="font-mono text-mono-sm">alt=&#34;&#34;</code> or <code class="font-mono text-mono-sm">aria-hidden=&#34;true&#34;</code> so assistive technologies skip them.
+          </p>
+        </div>
+
+        <figure class="rounded-md overflow-hidden border border-light-outline-variant bg-light-surface">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDYjDIInwGL21laTn4yrbu2jdg84H1fPes2GlHG1J40VjWpeHxvJucvUTvmimeuDC5S9Bato4Un35rG05SzEE0_0f7CJc-r7-q-F43y_Ep5OtJzCpaUPCdi2rIxLX1P-a2xSVuxR_fDuSoGmUdeqvjPBfZmK9MvxREa7gdXS2KcvNPEKj19FFJ5tyY-sK-ENW907A_pGOBzxEketAUXOla-a8YF7UfBCT1K3nmzuWafXn_NIeIXzzbquMn8-Q2v" alt="Soft morning sunlight filtering through tall Douglas fir trees and emerald ferns in a misty temperate rainforest" class="w-full h-72 md:h-96 object-cover block">
+          <figcaption class="p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm border-t border-light-outline-variant">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+              Temperate rainforest canopy at dawn — informative image with descriptive <code class="font-mono text-mono-sm">alt</code> text.
+            </span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant shrink-0">
+              alt=&#34;Soft morning sunlight filtering through tall Douglas fir trees...&#34;
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive UI Components Playground -->
+    <section id="playground" aria-labelledby="playground-heading" class="border-b border-light-outline-variant py-gutter-xl md:py-section">
+      <div class="max-w-6xl mx-auto px-page-margin">
+        <div class="max-w-2xl mb-gutter-xl">
+          <h2 id="playground-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface mb-gutter-sm">
+            Interactive Component Playground
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Every control below is keyboard operable, carries explicit accessible names, and announces state changes to screen readers.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left Column: Buttons & Form Elements -->
+          <div class="lg:col-span-6 flex flex-col gap-gutter-xl">
+
+            <!-- Buttons Card -->
+            <div class="p-gutter-lg rounded-md border border-light-outline-variant bg-light-surface">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface mb-gutter-xs">Buttons</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mb-gutter-md">
+                Minimum 44px touch targets with high-contrast focus outlines.
+              </p>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <!-- COMPONENT: button-primary -->
+                <button id="demo-primary-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center min-h-11 px-gutter-lg py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg border border-light-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                  <span data-design-text-token="label-lg">Save Preferences</span>
+                </button>
+
+                <!-- COMPONENT: button-secondary -->
+                <button id="demo-secondary-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center min-h-11 px-gutter-lg py-gutter-sm rounded-sm bg-light-surface text-light-on-surface font-label text-label-lg border border-light-outline transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                  <span data-design-text-token="label-lg">Reset View</span>
+                </button>
+
+                <!-- COMPONENT: button-primary-disabled -->
+                <button data-component-id="button-primary-disabled" data-component-type="button" data-component-variant="primary" type="button" disabled class="inline-flex items-center justify-center min-h-11 px-gutter-lg py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg border border-light-primary opacity-40 cursor-not-allowed">
+                  <span data-design-text-token="label-lg">Unavailable</span>
+                </button>
+
+                <!-- COMPONENT: button-icon -->
+                <button id="demo-icon-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Bookmark accessibility playground" aria-pressed="false" class="inline-flex items-center justify-center w-11 h-11 rounded-sm bg-light-surface text-light-on-surface border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bookmark</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Accessible Form Elements -->
+            <form id="accessible-demo-form" novalidate class="p-gutter-lg rounded-md border border-light-outline-variant bg-light-surface flex flex-col gap-gutter-md">
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface mb-gutter-xs">Accessible Form Controls</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Native labels, hint associations, and live validation errors.
+                </p>
+              </div>
+
+              <!-- Error Summary Banner (hidden until validation fails) -->
+              <div id="form-error-summary" role="alert" tabindex="-1" hidden class="p-gutter-md rounded-sm bg-error-container text-on-error-container border border-error focus:outline focus:outline-2 focus:outline-accent">
+                <p data-design-text-token="title-md" class="font-title text-title-md mb-1">Please fix the following errors:</p>
+                <ul id="form-error-list" class="list-disc pl-5 font-body text-body-md"></ul>
+              </div>
+
+              <!-- Text Input -->
+              <!-- COMPONENT: input-field-text -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">
+                  Full name <span class="text-error" aria-hidden="true">*</span>
+                </span>
+                <input id="field-fullname" type="text" required placeholder="Ada Lovelace" aria-describedby="field-fullname-hint field-fullname-error" class="w-full min-h-11 px-gutter-md py-gutter-sm rounded-sm border border-light-outline bg-light-surface text-light-on-surface font-body text-body-md placeholder:text-light-outline focus:border-accent focus:outline focus:outline-2 focus:outline-offset-0 focus:outline-accent">
+                <span id="field-fullname-hint" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Required. Enter your first and last name.</span>
+                <span id="field-fullname-error" role="alert" hidden data-design-text-token="label-sm" class="font-label text-label-sm text-error"></span>
+              </label>
+
+              <!-- Email Input -->
+              <!-- COMPONENT: input-field-icon -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">
+                  Email address <span class="text-error" aria-hidden="true">*</span>
+                </span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-md pointer-events-none">mail</span>
+                  <input id="field-email" type="email" required placeholder="ada@analyticalengine.org" inputmode="email" aria-describedby="field-email-hint field-email-error" class="w-full min-h-11 pl-10 pr-gutter-md py-gutter-sm rounded-sm border border-light-outline bg-light-surface text-light-on-surface font-body text-body-md placeholder:text-light-outline focus:border-accent focus:outline focus:outline-2 focus:outline-offset-0 focus:outline-accent">
+                </div>
+                <span id="field-email-hint" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Format: name@domain.com</span>
+                <span id="field-email-error" role="alert" hidden data-design-text-token="label-sm" class="font-label text-label-sm text-error"></span>
+              </label>
+
+              <!-- Select Dropdown -->
+              <label class="flex flex-col gap-gutter-xs w-full">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Primary assistive technology</span>
+                <select id="field-at" class="w-full min-h-11 px-gutter-md py-gutter-sm rounded-sm border border-light-outline bg-light-surface text-light-on-surface font-body text-body-md focus:border-accent focus:outline focus:outline-2 focus:outline-offset-0 focus:outline-accent">
+                  <option value="keyboard">Keyboard-only navigation</option>
+                  <option value="nvda">NVDA Screen Reader</option>
+                  <option value="voiceover">VoiceOver (macOS / iOS)</option>
+                  <option value="magnifier">Screen Magnifier / Zoom</option>
+                </select>
+              </label>
+
+              <!-- Radio Group -->
+              <fieldset class="border border-light-outline-variant rounded-sm p-gutter-md">
+                <legend data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface px-gutter-xs">Conformance target</legend>
+                <div class="flex flex-wrap gap-gutter-md mt-gutter-xs">
+                  <label class="inline-flex items-center gap-gutter-sm min-h-11 cursor-pointer">
+                    <input type="radio" name="wcag-level" value="A" class="w-5 h-5 text-accent border-light-outline focus:ring-accent">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Level A</span>
+                  </label>
+                  <label class="inline-flex items-center gap-gutter-sm min-h-11 cursor-pointer">
+                    <input type="radio" name="wcag-level" value="AA" checked class="w-5 h-5 text-accent border-light-outline focus:ring-accent">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Level AA</span>
+                  </label>
+                  <label class="inline-flex items-center gap-gutter-sm min-h-11 cursor-pointer">
+                    <input type="radio" name="wcag-level" value="AAA" class="w-5 h-5 text-accent border-light-outline focus:ring-accent">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Level AAA</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- Range Slider -->
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <label for="field-range" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">
+                    Target contrast threshold
+                  </label>
+                  <output id="field-range-output" for="field-range" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">4.5:1</output>
+                </div>
+                <input id="field-range" type="range" min="3.0" max="7.0" step="0.5" value="4.5" aria-valuetext="4.5 to 1" class="w-full h-2 bg-light-surface-container-high rounded-full accent-accent cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+              </div>
+
+              <!-- Textarea -->
+              <label class="flex flex-col gap-gutter-xs w-full">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Accessibility notes</span>
+                <textarea id="field-notes" rows="3" placeholder="Describe any focus order or screen reader observations..." class="w-full px-gutter-md py-gutter-sm rounded-sm border border-light-outline bg-light-surface text-light-on-surface font-body text-body-md placeholder:text-light-outline focus:border-accent focus:outline focus:outline-2 focus:outline-offset-0 focus:outline-accent"></textarea>
+              </label>
+
+              <!-- Checkbox -->
+              <label class="inline-flex items-center gap-gutter-sm min-h-11 cursor-pointer">
+                <input id="field-consent" type="checkbox" class="w-5 h-5 rounded-sm text-accent border-light-outline focus:ring-accent">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+                  I have verified keyboard-only navigation on this form.
+                </span>
+              </label>
+
+              <div class="pt-gutter-xs">
+                <button type="submit" class="inline-flex items-center justify-center min-h-11 px-gutter-lg py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg border border-light-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                  <span data-design-text-token="label-lg">Validate Form</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right Column: Interactive ARIA & Native Components -->
+          <div class="lg:col-span-6 flex flex-col gap-gutter-xl">
+
+            <!-- Tabs -->
+            <div class="p-gutter-lg rounded-md border border-light-outline-variant bg-light-surface">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface mb-gutter-xs">Tabs (Arrow-Key Navigation)</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mb-gutter-md">
+                Use Left/Right Arrow, Home, and End keys to move between tabs.
+              </p>
+              <!-- COMPONENT: tabs-horizontal -->
+              <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+                <div role="tablist" aria-label="POUR Principles" class="flex flex-wrap border-b border-light-outline-variant gap-gutter-sm">
+                  <button role="tab" id="tab-perceivable" aria-selected="true" aria-controls="panel-perceivable" tabindex="0" class="demo-tab min-h-11 px-gutter-md py-gutter-sm font-label text-label-lg border-b-2 border-light-primary text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                    <span data-design-text-token="label-lg">Perceivable</span>
+                  </button>
+                  <button role="tab" id="tab-operable" aria-selected="false" aria-controls="panel-operable" tabindex="-1" class="demo-tab min-h-11 px-gutter-md py-gutter-sm font-label text-label-lg border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                    <span data-design-text-token="label-lg">Operable</span>
+                  </button>
+                  <button role="tab" id="tab-understandable" aria-selected="false" aria-controls="panel-understandable" tabindex="-1" class="demo-tab min-h-11 px-gutter-md py-gutter-sm font-label text-label-lg border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                    <span data-design-text-token="label-lg">Understandable</span>
+                  </button>
+                </div>
+
+                <div role="tabpanel" id="panel-perceivable" aria-labelledby="tab-perceivable" tabindex="0" class="p-gutter-md bg-light-surface-container-low border border-t-0 border-light-outline-variant rounded-b-sm">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+                    Information and UI components must be presentable to users in ways they can perceive—through text alternatives, adaptable layouts, and sufficient contrast.
+                  </p>
+                </div>
+                <div role="tabpanel" id="panel-operable" aria-labelledby="tab-operable" tabindex="0" hidden class="p-gutter-md bg-light-surface-container-low border border-t-0 border-light-outline-variant rounded-b-sm">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+                    All functionality must be operable from a keyboard, with visible focus indicators and no keyboard traps.
+                  </p>
+                </div>
+                <div role="tabpanel" id="panel-understandable" aria-labelledby="tab-understandable" tabindex="0" hidden class="p-gutter-md bg-light-surface-container-low border border-t-0 border-light-outline-variant rounded-b-sm">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+                    Content and operation must be predictable, readable, and assist users in avoiding and correcting input errors.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Accordion Group -->
+            <div class="p-gutter-lg rounded-md border border-light-outline-variant bg-light-surface">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface mb-gutter-xs">Accordion</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mb-gutter-md">
+                Native <code class="font-mono text-mono-sm">&lt;details&gt;</code> and <code class="font-mono text-mono-sm">&lt;summary&gt;</code> elements.
+              </p>
+              <!-- COMPONENT: accordion-group -->
+              <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="divide-y divide-light-outline-variant border border-light-outline-variant rounded-sm bg-light-surface">
+                <details class="group">
+                  <summary class="flex items-center justify-between min-h-12 px-gutter-md py-gutter-sm cursor-pointer list-none font-title text-title-md text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                    <span data-design-text-token="title-md">WCAG 2.2 Focus Appearance</span>
+                    <span class="material-symbols-outlined text-title-lg transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                  </summary>
+                  <div class="px-gutter-md pb-gutter-md pt-gutter-sm bg-light-surface-container-low">
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                      Focus indicators must remain visible and never be obscured by sticky headers, banners, or overlays.
+                    </p>
+                  </div>
+                </details>
+                <details class="group">
+                  <summary class="flex items-center justify-between min-h-12 px-gutter-md py-gutter-sm cursor-pointer list-none font-title text-title-md text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                    <span data-design-text-token="title-md">Target Size Minimum (2.5.8)</span>
+                    <span class="material-symbols-outlined text-title-lg transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                  </summary>
+                  <div class="px-gutter-md pb-gutter-md pt-gutter-sm bg-light-surface-container-low">
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                      Pointer targets meet at least 24×24 CSS pixels, with 44×44px applied across primary controls.
+                    </p>
+                  </div>
+                </details>
+              </div>
+            </div>
+
+            <!-- Interactive Controls: Modal, Tooltip, Toggle Switch, Expandable Content, Toast, Progress -->
+            <div class="p-gutter-lg rounded-md border border-light-outline-variant bg-light-surface flex flex-col gap-gutter-lg">
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface mb-gutter-xs">Dialogs, Disclosures &amp; Feedback</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Live announcements, focus-trapped modals, switches, and progress indicators.
+                </p>
+              </div>
+
+              <!-- Modal + Tooltip + Toast Triggers -->
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <button id="open-modal-btn" type="button" class="inline-flex items-center justify-center min-h-11 px-gutter-md py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                  <span data-design-text-token="label-lg">Open Accessible Modal</span>
+                </button>
+
+                <!-- Tooltip Trigger -->
+                <div class="relative inline-block">
+                  <button id="tooltip-trigger" type="button" aria-describedby="demo-tooltip" class="inline-flex items-center gap-gutter-xs min-h-11 px-gutter-md py-gutter-sm rounded-sm bg-light-surface text-light-on-surface font-label text-label-lg border border-light-outline hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">info</span>
+                    <span data-design-text-token="label-lg">Focus Tooltip</span>
+                  </button>
+                  <div id="demo-tooltip" role="tooltip" hidden class="absolute left-0 top-full mt-2 z-20 w-64 p-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm border border-light-primary">
+                    Accessible tooltip: appears on hover or keyboard focus, and dismisses with Escape.
+                  </div>
+                </div>
+
+                <!-- Toast Trigger -->
+                <button id="trigger-toast-btn" type="button" class="inline-flex items-center justify-center min-h-11 px-gutter-md py-gutter-sm rounded-sm bg-light-surface text-light-on-surface font-label text-label-lg border border-light-outline hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                  <span data-design-text-token="label-lg">Trigger Status Toast</span>
+                </button>
+              </div>
+
+              <!-- Toggle Switch (role="switch") -->
+              <div class="flex items-center justify-between gap-gutter-md py-gutter-sm border-t border-light-outline-variant">
+                <div>
+                  <span id="switch-label" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface block">High-detail audio descriptions</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Uses <code class="font-mono text-mono-sm">role=&#34;switch&#34;</code> and <code class="font-mono text-mono-sm">aria-checked</code>.</span>
+                </div>
+                <button id="demo-switch" type="button" role="switch" aria-checked="false" aria-labelledby="switch-label" class="relative inline-flex items-center w-12 h-7 rounded-full border border-light-outline bg-light-surface-container-high transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                  <span id="demo-switch-thumb" class="inline-block w-5 h-5 rounded-full bg-light-primary translate-x-1 transition-transform duration-state-change"></span>
+                </button>
+              </div>
+
+              <!-- Expandable Content (aria-expanded) -->
+              <div class="border-t border-light-outline-variant pt-gutter-sm">
+                <button id="expand-btn" type="button" aria-expanded="false" aria-controls="expandable-panel" class="inline-flex items-center gap-gutter-xs min-h-11 font-label text-label-lg text-accent hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-sm">
+                  <span id="expand-icon" class="material-symbols-outlined text-title-md transition-transform duration-state-change" aria-hidden="true">chevron_right</span>
+                  <span data-design-text-token="label-lg">Read ARIA disclosure specification</span>
+                </button>
+                <div id="expandable-panel" hidden class="mt-gutter-sm p-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+                    Custom disclosure controls pair <code class="font-mono text-mono-sm">aria-expanded</code> with <code class="font-mono text-mono-sm">aria-controls</code> so screen readers announce whether the controlled region is collapsed or expanded.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Progress Indicator -->
+              <div class="border-t border-light-outline-variant pt-gutter-sm flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <label for="audit-progress" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Manual Audit Progress</label>
+                  <span id="progress-text" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">60%</span>
+                </div>
+                <div role="progressbar" id="audit-progress" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Manual Audit Progress" class="w-full h-3 rounded-full bg-light-surface-container-high overflow-hidden border border-light-outline-variant">
+                  <div id="audit-progress-bar" class="h-full bg-light-primary transition-transform duration-state-change origin-left" style="width: 60%;"></div>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <button id="progress-dec" type="button" class="min-h-11 px-gutter-md rounded-sm border border-light-outline text-light-on-surface font-label text-label-sm hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">-20%</button>
+                  <button id="progress-inc" type="button" class="min-h-11 px-gutter-md rounded-sm border border-light-outline text-light-on-surface font-label text-label-sm hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">+20%</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Interactive Accessibility Demonstrations -->
+    <section id="demonstrations" aria-labelledby="demos-heading" class="border-b border-light-outline-variant py-gutter-xl md:py-section bg-light-surface-container-low">
+      <div class="max-w-6xl mx-auto px-page-margin">
+        <div class="max-w-2xl mb-gutter-xl">
+          <h2 id="demos-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface mb-gutter-sm">
+            Interactive Accessibility Labs
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Small, focused experiments demonstrating how assistive technologies, zoom, motion preferences, and contrast affect real users.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+
+          <!-- Lab 1: Keyboard Focus Inspector -->
+          <article class="p-gutter-lg rounded-md border border-light-outline-variant bg-light-surface flex flex-col gap-gutter-md h-full">
+            <div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface mb-gutter-xs">1. Keyboard &amp; Focus Inspector</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-balance">
+                Demonstrates that every interactive element receives a clear 2px focus ring and exposes a meaningful accessible name as you press <kbd class="font-mono text-mono-sm px-1 border border-light-outline rounded-sm">Tab</kbd>.
+              </p>
+            </div>
+            <div class="p-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface mt-auto">
+              <div>Focused element: <span id="focus-inspector-tag" class="font-bold">None yet (press Tab)</span></div>
+              <div>Accessible name: <span id="focus-inspector-name">—</span></div>
+            </div>
+          </article>
+
+          <!-- Lab 2: Contrast Comparison -->
+          <article class="p-gutter-lg rounded-md border border-light-outline-variant bg-light-surface flex flex-col gap-gutter-md h-full">
+            <div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface mb-gutter-xs">2. Colour Contrast Comparison</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Compares low-contrast text that fails WCAG AA against compliant high-contrast typography.
+              </p>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-sm mt-auto">
+              <div class="p-gutter-md rounded-sm bg-light-surface border border-light-outline-variant">
+                <svg viewBox="0 0 180 28" class="w-full h-7" role="img" aria-label="Simulated low contrast sample: #9CA3AF on #F1F1F1">
+                  <rect width="180" height="28" rx="4" fill="#F1F1F1"></rect>
+                  <text x="8" y="19" fill="#9CA3AF" font-family="Lato, sans-serif" font-size="14">Low contrast sample</text>
+                </svg>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-error block mt-2">2.28:1 — Fail AA</span>
+              </div>
+              <div class="p-gutter-md rounded-sm bg-light-surface border border-light-outline-variant">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">High contrast sample</p>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success block mt-2">18.8:1 — Pass AAA</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Lab 3: Text Resizing up to 200% -->
+          <article class="p-gutter-lg rounded-md border border-light-outline-variant bg-light-surface flex flex-col gap-gutter-md h-full">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">3. Text Resizing (200% Reflow)</h3>
+              <div class="flex items-center gap-gutter-xs" role="group" aria-label="Text zoom controls">
+                <button type="button" data-zoom="1" class="zoom-btn min-h-11 px-gutter-sm rounded-sm border border-light-outline bg-light-primary text-light-on-primary font-mono text-mono-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">100%</button>
+                <button type="button" data-zoom="1.5" class="zoom-btn min-h-11 px-gutter-sm rounded-sm border border-light-outline bg-light-surface text-light-on-surface font-mono text-mono-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">150%</button>
+                <button type="button" data-zoom="2" class="zoom-btn min-h-11 px-gutter-sm rounded-sm border border-light-outline bg-light-surface text-light-on-surface font-mono text-mono-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">200%</button>
+              </div>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Demonstrates how fluid containers reflow cleanly without clipping or horizontal scrolling when text scales to 200%.
+            </p>
+            <div id="zoom-sample-box" class="p-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant mt-auto">
+              <p id="zoom-sample-text" class="font-body text-light-on-surface text-pretty" style="font-size: 16px; line-height: 1.5;">
+                Responsive typography adapts smoothly to user zoom preferences.
+              </p>
+            </div>
+          </article>
+
+          <!-- Lab 4: Reduced Motion & Screen Reader Live Regions -->
+          <article class="p-gutter-lg rounded-md border border-light-outline-variant bg-light-surface flex flex-col gap-gutter-md h-full">
+            <div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface mb-gutter-xs">4. Reduced Motion &amp; Live Regions</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Respects <code class="font-mono text-mono-sm">prefers-reduced-motion</code> and demonstrates polite screen reader announcements.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm mt-auto">
+              <button id="reduced-motion-toggle" type="button" aria-pressed="false" class="inline-flex items-center justify-center min-h-11 px-gutter-md py-gutter-sm rounded-sm border border-light-outline bg-light-surface text-light-on-surface font-label text-label-lg hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                <span data-design-text-token="label-lg">Simulate Reduced Motion</span>
+              </button>
+              <button id="sr-announce-btn" type="button" class="inline-flex items-center justify-center min-h-11 px-gutter-md py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                <span data-design-text-token="label-lg">Announce Update</span>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer & Accessibility Statement -->
+  <footer id="statement" class="bg-light-surface pt-gutter-xl pb-44">
+    <div class="max-w-6xl mx-auto px-page-margin">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-light-outline-variant">
+        <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
+            Accessibility Statement &amp; Testing Methodology
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            This demonstration is engineered against <strong>WCAG 2.2 Level AA</strong> criteria. Automated checks (Lighthouse, axe DevTools) verify structural markup, contrast ratios, and ARIA syntax, but cannot guarantee full compliance on their own.
+          </p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            <strong>Remaining manual testing requirements:</strong> full keyboard-only traversal across all interactive widgets, screen reader verification with NVDA (Windows) and VoiceOver (macOS/iOS) including Visual Blackout mode, 200% browser zoom reflow checks, and cognitive load review.
+          </p>
+        </div>
+
+        <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Standards</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant">
+            <li>
+              <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+                W3C WCAG 2.2
+              </a>
+            </li>
+            <li>
+              <a href="https://www.w3.org/WAI/ARIA/apg/" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+                WAI-ARIA APG
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Credits</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Inclusive by Design — Accessibility Showcase.
+          </p>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">
+            Nature imagery: Royalty-free temperate rainforest photograph generated for this showcase.
+          </p>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Contact</h3>
+          <a href="mailto:samdimmortal@gmail.com" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent hover:underline break-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+            samdimmortal@gmail.com
+          </a>
+          <div>
+            <button id="copy-email-btn" type="button" aria-label="Copy email address samdimmortal@gmail.com" class="inline-flex items-center gap-gutter-xs min-h-11 px-gutter-md py-gutter-xs rounded-sm border border-light-outline bg-light-surface text-light-on-surface font-label text-label-sm hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">content_copy</span>
+              <span data-design-text-token="label-sm">Copy Email</span>
+            </button>
+          </div>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">
+            Hosted as a static site on GitHub Pages.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md font-label text-label-sm text-light-on-surface-variant">
+        <span>WCAG 2.2 Level AA Target</span>
+        <span>Built with semantic HTML5 &amp; native web primitives</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessible Modal Dialog -->
+  <!-- COMPONENT: modal-standard -->
+  <dialog id="demo-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="modal-standard-01-title" aria-describedby="modal-standard-01-desc modal-standard-01-body" class="w-full max-w-lg rounded-md border border-light-outline bg-light-surface text-light-on-surface p-0 backdrop:bg-light-primary/60">
+    <header class="flex items-start justify-between gap-gutter-md p-gutter-lg border-b border-light-outline-variant">
+      <div>
+        <h2 id="modal-standard-01-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Accessibility Focus Management</h2>
+        <p id="modal-standard-01-desc" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant mt-1">Native &lt;dialog&gt; with focus trap</p>
+      </div>
+      <button id="modal-close-x" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-11 h-11 rounded-sm border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div id="modal-standard-01-body" class="p-gutter-lg">
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+        When opened via <code class="font-mono text-mono-sm">.showModal()</code>, focus moves inside this dialog, background content becomes inert, and pressing <kbd class="font-mono text-mono-sm px-1 border border-light-outline rounded-sm">Escape</kbd> returns focus to the triggering button.
+      </p>
+    </div>
+
+    <footer class="flex justify-end gap-gutter-sm p-gutter-lg border-t border-light-outline-variant bg-light-surface-container-low">
+      <button id="modal-cancel-btn" type="button" class="inline-flex items-center justify-center min-h-11 px-gutter-lg py-gutter-sm rounded-sm bg-light-surface text-light-on-surface font-label text-label-lg border border-light-outline hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+        <span data-design-text-token="label-lg">Cancel</span>
+      </button>
+      <button id="modal-confirm-btn" type="button" class="inline-flex items-center justify-center min-h-11 px-gutter-lg py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg border border-light-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+        <span data-design-text-token="label-lg">Confirm</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- Live Toast Notification Container -->
+  <div id="toast-region" role="status" aria-live="polite" hidden class="fixed bottom-6 right-6 z-40 max-w-sm p-gutter-md rounded-md bg-light-primary text-light-on-primary border border-light-outline flex items-center justify-between gap-gutter-md">
+    <div class="flex items-center gap-gutter-sm">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+      <span id="toast-message" data-design-text-token="label-lg" class="font-label text-label-lg">Status updated.</span>
+    </div>
+    <button id="toast-dismiss-btn" type="button" aria-label="Dismiss notification" class="inline-flex items-center justify-center w-11 h-11 rounded-sm text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+    </button>
+  </div>
+
+  <!-- Guided Tour Floating Popover -->
+  <aside id="guided-tour-card" role="dialog" aria-labelledby="tour-step-title" aria-describedby="tour-step-tip" class="fixed bottom-6 left-6 z-40 w-[calc(100vw-3rem)] max-w-sm rounded-md border-2 border-light-primary bg-light-surface text-light-on-surface p-gutter-lg">
+    <div class="flex items-center justify-between gap-gutter-sm mb-gutter-xs">
+      <span id="tour-step-counter" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-sm border border-light-outline bg-light-surface-container-low text-light-on-surface">
+        1 of 4
+      </span>
+      <button id="tour-skip-btn" type="button" class="inline-flex items-center justify-center min-h-11 px-gutter-sm rounded-sm font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+        Skip Tour
+      </button>
+    </div>
+
+    <h3 id="tour-step-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface mb-gutter-xs">
+      Visual Blackout Mode
+    </h3>
+    <p id="tour-step-tip" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty mb-gutter-md">
+      Toggle Visual Experience to turn the screen pure black while keeping all landmarks and keyboard focus active.
+    </p>
+
+    <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+      <button id="tour-prev-btn" type="button" disabled class="inline-flex items-center justify-center min-h-11 px-gutter-md py-gutter-xs rounded-sm border border-light-outline bg-light-surface text-light-on-surface font-label text-label-lg hover:bg-light-surface-container disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+        Previous
+      </button>
+      <button id="tour-next-btn" type="button" class="inline-flex items-center justify-center min-h-11 px-gutter-lg py-gutter-xs rounded-sm border border-light-primary bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+        Next
+      </button>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      const liveRegion = document.getElementById('global-live-region');
+      function announce(message) {
+        liveRegion.textContent = '';
+        setTimeout(() => {
+          liveRegion.textContent = message;
+        }, 50);
+      }
+
+      // 1. Visual Blackout Experience Toggle
+      const blackoutCurtain = document.getElementById('blackout-curtain');
+      const blackoutRestoreBar = document.getElementById('blackout-restore-bar');
+      const restoreVisualBtn = document.getElementById('restore-visual-btn');
+      const visualToggleBtn = document.getElementById('visual-experience-toggle');
+      const visualToggleIcon = document.getElementById('visual-toggle-icon');
+      const blackoutSubtleNote = document.getElementById('blackout-subtle-note');
+
+      function setBlackoutMode(isBlackout) {
+        if (isBlackout) {
+          blackoutCurtain.removeAttribute('hidden');
+          blackoutRestoreBar.removeAttribute('hidden');
+          if (blackoutSubtleNote) blackoutSubtleNote.removeAttribute('hidden');
+          visualToggleBtn.setAttribute('aria-pressed', 'true');
+          visualToggleBtn.classList.add('blackout-toggle-active');
+          visualToggleIcon.textContent = 'visibility';
+          announce('Visual Blackout Experience enabled. Screen is completely black while semantic structure and keyboard navigation remain active. Press Alt+V or activate Visual Experience to return.');
+        } else {
+          blackoutCurtain.setAttribute('hidden', '');
+          blackoutRestoreBar.setAttribute('hidden', '');
+          if (blackoutSubtleNote) blackoutSubtleNote.setAttribute('hidden', '');
+          visualToggleBtn.setAttribute('aria-pressed', 'false');
+          visualToggleBtn.classList.remove('blackout-toggle-active');
+          visualToggleIcon.textContent = 'visibility_off';
+          announce('Visual Experience restored.');
+        }
+      }
+
+      visualToggleBtn.addEventListener('click', () => {
+        const isCurrentlyBlackout = visualToggleBtn.getAttribute('aria-pressed') === 'true';
+        setBlackoutMode(!isCurrentlyBlackout);
+      });
+
+      restoreVisualBtn.addEventListener('click', () => {
+        setBlackoutMode(false);
+        visualToggleBtn.focus();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.altKey && (e.key === 'v' || e.key === 'V')) {
+          const isCurrentlyBlackout = visualToggleBtn.getAttribute('aria-pressed') === 'true';
+          setBlackoutMode(!isCurrentlyBlackout);
+        }
+      });
+
+      // 2. Colour Swatch Inspector
+      const swatchReadout = document.getElementById('swatch-live-readout');
+      document.querySelectorAll('.swatch-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const name = btn.dataset.swatchName;
+          const hex = btn.dataset.swatchHex;
+          const rgb = btn.dataset.swatchRgb;
+          const vsWhite = btn.dataset.swatchWhite;
+          const vsBlack = btn.dataset.swatchBlack;
+          swatchReadout.textContent = `Selected: ${name} (${hex}, ${rgb}) — ${vsWhite} on White, ${vsBlack} on Black`;
+          announce(`${name} selected. HEX ${hex}. Contrast ${vsWhite} against white, ${vsBlack} against black.`);
+        });
+      });
+
+      // 3. Playground Buttons & Toast
+      const toastRegion = document.getElementById('toast-region');
+      const toastMessage = document.getElementById('toast-message');
+      const toastDismissBtn = document.getElementById('toast-dismiss-btn');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toastRegion.removeAttribute('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastRegion.setAttribute('hidden', '');
+        }, 5000);
+      }
+
+      toastDismissBtn.addEventListener('click', () => {
+        toastRegion.setAttribute('hidden', '');
+        clearTimeout(toastTimer);
+      });
+
+      document.getElementById('demo-primary-btn').addEventListener('click', () => {
+        showToast('Accessibility preferences saved.');
+      });
+      document.getElementById('demo-secondary-btn').addEventListener('click', () => {
+        showToast('Playground view reset.');
+      });
+      const bookmarkBtn = document.getElementById('demo-icon-btn');
+      bookmarkBtn.addEventListener('click', () => {
+        const pressed = bookmarkBtn.getAttribute('aria-pressed') === 'true';
+        bookmarkBtn.setAttribute('aria-pressed', String(!pressed));
+        showToast(!pressed ? 'Playground bookmarked.' : 'Bookmark removed.');
+      });
+      document.getElementById('trigger-toast-btn').addEventListener('click', () => {
+        showToast('Live region notification announced.');
+      });
+
+      // 4. Range Slider Output
+      const rangeInput = document.getElementById('field-range');
+      const rangeOutput = document.getElementById('field-range-output');
+      rangeInput.addEventListener('input', () => {
+        const val = Number(rangeInput.value).toFixed(1);
+        rangeOutput.textContent = `${val}:1`;
+        rangeInput.setAttribute('aria-valuetext', `${val} to 1`);
+      });
+
+      // 5. Form Validation with Accessible Error Summary
+      const demoForm = document.getElementById('accessible-demo-form');
+      const errorSummary = document.getElementById('form-error-summary');
+      const errorList = document.getElementById('form-error-list');
+      const fullnameInput = document.getElementById('field-fullname');
+      const fullnameError = document.getElementById('field-fullname-error');
+      const emailInput = document.getElementById('field-email');
+      const emailError = document.getElementById('field-email-error');
+
+      demoForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const errors = [];
+        errorList.innerHTML = '';
+
+        // Reset errors
+        [fullnameInput, emailInput].forEach((input) => {
+          input.removeAttribute('aria-invalid');
+        });
+        fullnameError.setAttribute('hidden', '');
+        emailError.setAttribute('hidden', '');
+
+        if (!fullnameInput.value.trim()) {
+          fullnameInput.setAttribute('aria-invalid', 'true');
+          fullnameError.textContent = 'Full name is required.';
+          fullnameError.removeAttribute('hidden');
+          errors.push({ id: 'field-fullname', text: 'Full name is required.' });
+        }
+
+        const emailVal = emailInput.value.trim();
+        if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+          emailInput.setAttribute('aria-invalid', 'true');
+          emailError.textContent = 'Enter a valid email address (for example, name@domain.com).';
+          emailError.removeAttribute('hidden');
+          errors.push({ id: 'field-email', text: 'Enter a valid email address.' });
+        }
+
+        if (errors.length > 0) {
+          errors.forEach((err) => {
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = `#${err.id}`;
+            a.textContent = err.text;
+            a.className = 'underline font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent';
+            a.addEventListener('click', (ev) => {
+              ev.preventDefault();
+              document.getElementById(err.id).focus();
+            });
+            li.appendChild(a);
+            errorList.appendChild(li);
+          });
+          errorSummary.removeAttribute('hidden');
+          errorSummary.focus();
+          announce(`Form has ${errors.length} validation errors.`);
+        } else {
+          errorSummary.setAttribute('hidden', '');
+          showToast('Form validated with zero accessibility errors.');
+          announce('Form validated successfully.');
+        }
+      });
+
+      // 6. Tabs with Arrow-Key Navigation
+      const tabs = Array.from(document.querySelectorAll('.demo-tab'));
+      function activateTab(tab) {
+        tabs.forEach((t) => {
+          const selected = t === tab;
+          t.setAttribute('aria-selected', String(selected));
+          t.setAttribute('tabindex', selected ? '0' : '-1');
+          t.classList.toggle('border-light-primary', selected);
+          t.classList.toggle('text-light-on-surface', selected);
+          t.classList.toggle('border-transparent', !selected);
+          t.classList.toggle('text-light-on-surface-variant', !selected);
+          const panel = document.getElementById(t.getAttribute('aria-controls'));
+          if (selected) {
+            panel.removeAttribute('hidden');
+          } else {
+            panel.setAttribute('hidden', '');
+          }
+        });
+      }
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => activateTab(tab));
+        tab.addEventListener('keydown', (e) => {
+          let nextIdx = null;
+          if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') nextIdx = 0;
+          else if (e.key === 'End') nextIdx = tabs.length - 1;
+          if (nextIdx !== null) {
+            e.preventDefault();
+            tabs[nextIdx].focus();
+            activateTab(tabs[nextIdx]);
+          }
+        });
+      });
+
+      // 7. Modal Dialog
+      const modal = document.getElementById('demo-modal');
+      const openModalBtn = document.getElementById('open-modal-btn');
+      openModalBtn.addEventListener('click', () => {
+        modal.showModal();
+      });
+      document.getElementById('modal-close-x').addEventListener('click', () => modal.close());
+      document.getElementById('modal-cancel-btn').addEventListener('click', () => modal.close());
+      document.getElementById('modal-confirm-btn').addEventListener('click', () => {
+        modal.close();
+        showToast('Modal action confirmed.');
+      });
+      modal.addEventListener('close', () => {
+        openModalBtn.focus();
+      });
+
+      // 8. Tooltip
+      const tooltipTrigger = document.getElementById('tooltip-trigger');
+      const tooltipEl = document.getElementById('demo-tooltip');
+      function showTooltip() { tooltipEl.removeAttribute('hidden'); }
+      function hideTooltip() { tooltipEl.setAttribute('hidden', ''); }
+      tooltipTrigger.addEventListener('mouseenter', showTooltip);
+      tooltipTrigger.addEventListener('mouseleave', hideTooltip);
+      tooltipTrigger.addEventListener('focus', showTooltip);
+      tooltipTrigger.addEventListener('blur', hideTooltip);
+      tooltipTrigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') hideTooltip();
+      });
+
+      // 9. Switch (role="switch")
+      const demoSwitch = document.getElementById('demo-switch');
+      const demoSwitchThumb = document.getElementById('demo-switch-thumb');
+      demoSwitch.addEventListener('click', () => {
+        const checked = demoSwitch.getAttribute('aria-checked') === 'true';
+        const next = !checked;
+        demoSwitch.setAttribute('aria-checked', String(next));
+        demoSwitch.classList.toggle('bg-accent', next);
+        demoSwitch.classList.toggle('bg-light-surface-container-high', !next);
+        demoSwitchThumb.classList.toggle('translate-x-6', next);
+        demoSwitchThumb.classList.toggle('translate-x-1', !next);
+        demoSwitchThumb.classList.toggle('bg-on-accent', next);
+        demoSwitchThumb.classList.toggle('bg-light-primary', !next);
+        announce(`High-detail audio descriptions ${next ? 'enabled' : 'disabled'}.`);
+      });
+
+      // 10. Expandable Content
+      const expandBtn = document.getElementById('expand-btn');
+      const expandIcon = document.getElementById('expand-icon');
+      const expandPanel = document.getElementById('expandable-panel');
+      expandBtn.addEventListener('click', () => {
+        const expanded = expandBtn.getAttribute('aria-expanded') === 'true';
+        const next = !expanded;
+        expandBtn.setAttribute('aria-expanded', String(next));
+        expandIcon.classList.toggle('rotate-90', next);
+        if (next) expandPanel.removeAttribute('hidden');
+        else expandPanel.setAttribute('hidden', '');
+      });
+
+      // 11. Progress Indicator
+      let progressVal = 60;
+      const progressEl = document.getElementById('audit-progress');
+      const progressBar = document.getElementById('audit-progress-bar');
+      const progressText = document.getElementById('progress-text');
+      function updateProgress(delta) {
+        progressVal = Math.max(0, Math.min(100, progressVal + delta));
+        progressEl.setAttribute('aria-valuenow', String(progressVal));
+        progressBar.style.width = `${progressVal}%`;
+        progressText.textContent = `${progressVal}%`;
+        announce(`Manual audit progress ${progressVal} percent.`);
+      }
+      document.getElementById('progress-dec').addEventListener('click', () => updateProgress(-20));
+      document.getElementById('progress-inc').addEventListener('click', () => updateProgress(20));
+
+      // 12. Lab 1: Keyboard Focus Inspector
+      const focusTag = document.getElementById('focus-inspector-tag');
+      const focusName = document.getElementById('focus-inspector-name');
+      document.addEventListener('focusin', (e) => {
+        const el = e.target;
+        if (!el || el === document.body) return;
+        focusTag.textContent = `<${el.tagName.toLowerCase()}>`;
+        const label = el.getAttribute('aria-label') || el.textContent.trim().slice(0, 48) || el.getAttribute('placeholder') || 'Unlabeled';
+        focusName.textContent = label;
+      });
+
+      // 13. Lab 3: Text Resizing (100% / 150% / 200%)
+      const zoomSampleText = document.getElementById('zoom-sample-text');
+      document.querySelectorAll('.zoom-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const scale = Number(btn.dataset.zoom);
+          zoomSampleText.style.fontSize = `${16 * scale}px`;
+          document.querySelectorAll('.zoom-btn').forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('bg-light-primary', active);
+            b.classList.toggle('text-light-on-primary', active);
+            b.classList.toggle('bg-light-surface', !active);
+            b.classList.toggle('text-light-on-surface', !active);
+          });
+          announce(`Sample text scaled to ${scale * 100} percent.`);
+        });
+      });
+
+      // 14. Lab 4: Reduced Motion & Live Region Announcement
+      const motionBtn = document.getElementById('reduced-motion-toggle');
+      motionBtn.addEventListener('click', () => {
+        const pressed = motionBtn.getAttribute('aria-pressed') === 'true';
+        const next = !pressed;
+        motionBtn.setAttribute('aria-pressed', String(next));
+        document.documentElement.classList.toggle('reduced-motion-sim', next);
+        announce(`Reduced motion simulation ${next ? 'enabled' : 'disabled'}.`);
+      });
+
+      document.getElementById('sr-announce-btn').addEventListener('click', () => {
+        announce('Polite live region announcement: all interactive controls are operational.');
+        showToast('Screen reader announcement sent.');
+      });
+
+      // 15. Footer Copy Email
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', () => {
+          const email = 'samdimmortal@gmail.com';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).catch(() => {});
+          }
+          showToast(`Copied ${email} to clipboard.`);
+          announce(`Email address ${email} copied to clipboard.`);
+        });
+      }
+
+      // 16. How to Navigate Without Sight — Device Platform Tabs
+      const deviceTabs = Array.from(document.querySelectorAll('.device-tab'));
+      const deviceCards = Array.from(document.querySelectorAll('.device-card'));
+      function selectDeviceTab(platform, shouldAnnounce) {
+        deviceTabs.forEach((tab) => {
+          const active = tab.dataset.deviceTab === platform;
+          tab.setAttribute('aria-selected', String(active));
+          tab.classList.toggle('bg-light-primary', active);
+          tab.classList.toggle('text-light-on-primary', active);
+          tab.classList.toggle('text-light-on-surface', !active);
+        });
+        deviceCards.forEach((card) => {
+          const match = platform === 'all' || card.dataset.deviceCard === platform;
+          card.classList.toggle('border-light-primary', match && platform !== 'all');
+          card.classList.toggle('bg-light-surface-container-low', match && platform !== 'all');
+          card.classList.toggle('border-light-outline-variant', !(match && platform !== 'all'));
+          card.classList.toggle('bg-light-surface', !(match && platform !== 'all'));
+          card.classList.toggle('opacity-55', !match);
+        });
+        if (shouldAnnounce) {
+          const label = platform === 'all' ? 'All platforms' : platform === 'mac' ? 'macOS VoiceOver' : platform === 'pc' ? 'Windows NVDA and Narrator' : 'Mobile VoiceOver and TalkBack';
+          announce(`Showing navigation guide for ${label}.`);
+        }
+      }
+
+      deviceTabs.forEach((tab) => {
+        tab.addEventListener('click', () => selectDeviceTab(tab.dataset.deviceTab, true));
+      });
+
+      // Auto-detect platform to subtly pre-select or keep All
+      const ua = navigator.userAgent || '';
+      if (/iPhone|iPad|Android/i.test(ua)) selectDeviceTab('mobile', false);
+      else if (/Macintosh|Mac OS X/i.test(ua)) selectDeviceTab('mac', false);
+      else if (/Windows/i.test(ua)) selectDeviceTab('pc', false);
+
+      // 17. Guided Tour Popover State Machine
+      const tourCard = document.getElementById('guided-tour-card');
+      const tourCounter = document.getElementById('tour-step-counter');
+      const tourTitle = document.getElementById('tour-step-title');
+      const tourTip = document.getElementById('tour-step-tip');
+      const tourPrevBtn = document.getElementById('tour-prev-btn');
+      const tourNextBtn = document.getElementById('tour-next-btn');
+      const tourSkipBtn = document.getElementById('tour-skip-btn');
+      const headerTourBtn = document.getElementById('header-tour-btn');
+      const sectionTourBtn = document.getElementById('section-tour-btn');
+
+      const tourSteps = [
+        {
+          targetId: 'visual-experience-toggle',
+          title: 'Visual Blackout Mode',
+          tip: 'Toggle Visual Experience to turn the screen pure black while keeping all landmarks and keyboard focus active.'
+        },
+        {
+          targetId: 'navigate-without-sight',
+          title: 'Screen Reader & Voice Guide',
+          tip: 'Switch between macOS, Windows, and Mobile tabs to view built-in screen reader shortcuts and voice commands.'
+        },
+        {
+          targetId: 'palette',
+          title: 'WCAG 2.2 AA Colour Palette',
+          tip: 'Activate any swatch with Enter or click to inspect HEX, RGB, and contrast ratios against black and white.'
+        },
+        {
+          targetId: 'playground',
+          title: 'Accessible Component Playground',
+          tip: 'Test native form validation, arrow-key tabs, modal focus trapping, and live region announcements.'
+        }
+      ];
+
+      let currentTourIndex = 0;
+
+      function clearTourHighlights() {
+        document.querySelectorAll('.tour-highlight-ring').forEach((el) => {
+          el.classList.remove('tour-highlight-ring');
+        });
+      }
+
+      function renderTourStep(index, shouldScroll) {
+        currentTourIndex = Math.max(0, Math.min(tourSteps.length - 1, index));
+        const step = tourSteps[currentTourIndex];
+        clearTourHighlights();
+
+        const targetEl = document.getElementById(step.targetId);
+        if (targetEl) {
+          targetEl.classList.add('tour-highlight-ring');
+          if (shouldScroll) {
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+
+        tourCounter.textContent = `${currentTourIndex + 1} of ${tourSteps.length}`;
+        tourTitle.textContent = step.title;
+        tourTip.textContent = step.tip;
+        tourPrevBtn.disabled = currentTourIndex === 0;
+        tourNextBtn.textContent = currentTourIndex === tourSteps.length - 1 ? 'Finish' : 'Next';
+        tourCard.removeAttribute('hidden');
+      }
+
+      function endTour() {
+        clearTourHighlights();
+        tourCard.setAttribute('hidden', '');
+        announce('Guided tour closed.');
+      }
+
+      tourPrevBtn.addEventListener('click', () => {
+        if (currentTourIndex > 0) {
+          renderTourStep(currentTourIndex - 1, true);
+          announce(`Tour step ${currentTourIndex + 1} of ${tourSteps.length}: ${tourSteps[currentTourIndex].title}`);
+        }
+      });
+
+      tourNextBtn.addEventListener('click', () => {
+        if (currentTourIndex < tourSteps.length - 1) {
+          renderTourStep(currentTourIndex + 1, true);
+          announce(`Tour step ${currentTourIndex + 1} of ${tourSteps.length}: ${tourSteps[currentTourIndex].title}`);
+        } else {
+          endTour();
+        }
+      });
+
+      tourSkipBtn.addEventListener('click', endTour);
+
+      [headerTourBtn, sectionTourBtn].forEach((btn) => {
+        if (btn) {
+          btn.addEventListener('click', () => {
+            renderTourStep(0, true);
+            announce(`Guided tour started. Step 1 of ${tourSteps.length}: ${tourSteps[0].title}`);
+          });
+        }
+      });
+
+      // Initialize Step 1 highlight on load without scrolling
+      renderTourStep(0, false);
+    })();
+  </script>
+
+
+</body></html>
