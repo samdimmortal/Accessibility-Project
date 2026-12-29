@@ -1,0 +1,441 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design System Showcase — Inclusive by Design</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#1D4ED8',
+        'on-accent': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#690005',
+        'swatch-black': '#000000',
+        'swatch-white': '#FFFFFF',
+        'swatch-grey': '#52525B',
+        'swatch-red': '#B91C1C',
+        'swatch-blue': '#1D4ED8',
+        'swatch-green': '#15803D',
+        'swatch-yellow': '#A16207',
+        'swatch-purple': '#7E22CE',
+        'light-primary': '#000000',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B1B1E',
+        'light-on-primary-container': '#F3F0F4',
+        'light-secondary': '#47464A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E4E1E6',
+        'light-on-secondary-container': '#1B1B1E',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#111111',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#111111',
+        'light-surface-container-low': '#F8F8F8',
+        'light-surface-container': '#F1F1F1',
+        'light-surface-container-high': '#E5E5E5',
+        'light-on-surface-variant': '#47464A',
+        'light-outline': '#5F5E61',
+        'light-outline-variant': '#D4D4D8',
+        'dark-primary': '#FFFFFF',
+        'dark-on-primary': '#000000',
+        'dark-primary-container': '#27272A',
+        'dark-on-primary-container': '#F4F4F5',
+        'dark-secondary': '#C8C5CA',
+        'dark-on-secondary': '#1B1B1E',
+        'dark-secondary-container': '#303033',
+        'dark-on-secondary-container': '#E4E1E6',
+        'dark-background': '#141313',
+        'dark-on-background': '#F4F4F5',
+        'dark-surface': '#141313',
+        'dark-on-surface': '#F4F4F5',
+        'dark-surface-container-low': '#1C1B1C',
+        'dark-surface-container': '#201F20',
+        'dark-surface-container-high': '#2B2A2A',
+        'dark-on-surface-variant': '#C8C5CA',
+        'dark-outline': '#919095',
+        'dark-outline-variant': '#3F3F46',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Libre Baskerville"', 'sans-serif'],
+        'headline': ['"Libre Baskerville"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-surface text-light-on-surface font-body antialiased selection:bg-accent selection:text-on-accent" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div id="global-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-gutter-md focus:py-gutter-sm focus:bg-light-primary focus:text-light-on-primary focus:rounded-sm focus:font-label focus:text-label-lg focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-accent">
+    Skip to main content
+  </a>
+
+  <!-- Shared Editorial Header -->
+  <header class="border-b border-light-outline-variant bg-light-surface">
+    <div class="max-w-6xl mx-auto px-page-margin py-gutter-lg">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-lg border-b border-light-outline-variant">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg font-bold tracking-tight text-light-on-surface mr-gutter-xs">
+            INCLUSIVE BY DESIGN
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm border border-light-outline bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="mono-sm">WCAG 2.2 AA</span>
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface-variant">
+            <span data-design-text-token="mono-sm">Token &amp; Component Spec</span>
+          </span>
+        </div>
+
+        <a href="../inclusive-by-design/InclusiveByDesign.html" class="inline-flex items-center justify-center gap-gutter-xs min-h-11 px-gutter-md py-gutter-sm rounded-full bg-light-surface text-light-on-surface font-label text-label-lg border border-light-outline hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Accessibility Showcase</span>
+        </a>
+      </div>
+
+      <!-- Cross-Page Navigation -->
+      <nav aria-label="Knowledge series pages" class="py-gutter-md border-b border-light-outline-variant">
+        <ul class="flex flex-wrap items-center gap-gutter-lg">
+          <li>
+            <a href="../inclusive-by-design/InclusiveByDesign.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">Accessibility Showcase</span>
+            </a>
+          </li>
+          <li>
+            <a href="../ux-ui-senior-craft/UxUiSeniorCraft.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">UI / UX Senior Craft</span>
+            </a>
+          </li>
+          <li>
+            <a href="../hmi-human-factors/HmiHumanFactors.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">HMI &amp; Human Factors</span>
+            </a>
+          </li>
+          <li>
+            <a href="../ibm-design-thinking/IbmDesignThinking.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">IBM Design Thinking</span>
+            </a>
+          </li>
+          <li>
+            <a href="DesignSystemShowcase.html" aria-current="page" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface underline underline-offset-8 decoration-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">Design System</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Editorial Hero -->
+      <div class="py-gutter-xl md:py-section max-w-3xl">
+        <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface tracking-tight text-balance mb-gutter-md">
+          Inclusive by Design: System &amp; Examples
+        </h1>
+        <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface-variant text-pretty mb-gutter-lg">
+          A living reference of typography tokens, semantic color pairs, spacing rhythm, and accessible UI specimens.
+        </p>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface max-w-prose text-pretty">
+          Every page in this series shares one tokenized foundation: stark black-on-white contrast, 1px neutral hairline borders, 44px minimum hit targets, and keyboard-first interactive primitives.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="focus:outline-none">
+
+    <!-- Section 1: Typography Scale & Token Inspector -->
+    <section aria-labelledby="type-heading" class="border-b border-light-outline-variant py-gutter-xl md:py-section bg-light-surface-container-low">
+      <div class="max-w-6xl mx-auto px-page-margin">
+        <div class="max-w-2xl mb-gutter-xl">
+          <h2 id="type-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface mb-gutter-sm">
+            Typography Scale &amp; Role Pairing
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Libre Baskerville anchors editorial headlines, Lato carries body and UI labels, and Spline Sans Mono renders tabular technical values.
+          </p>
+        </div>
+
+        <div class="flex flex-col divide-y divide-light-outline-variant rounded-md border border-light-outline-variant bg-light-surface">
+          <div class="p-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-baseline">
+            <span data-design-text-token="mono-sm" class="md:col-span-3 font-mono text-mono-sm text-light-on-surface-variant">display-lg · 48px / 700</span>
+            <p data-design-text-token="display-lg" class="md:col-span-9 font-display text-display-lg-mobile md:text-display-lg text-light-on-surface">Inclusive Interfaces</p>
+          </div>
+          <div class="p-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-baseline">
+            <span data-design-text-token="mono-sm" class="md:col-span-3 font-mono text-mono-sm text-light-on-surface-variant">headline-lg · 32px / 700</span>
+            <p data-design-text-token="headline-lg" class="md:col-span-9 font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Semantic Hierarchy First</p>
+          </div>
+          <div class="p-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-baseline">
+            <span data-design-text-token="mono-sm" class="md:col-span-3 font-mono text-mono-sm text-light-on-surface-variant">title-lg · 20px / 700</span>
+            <p data-design-text-token="title-lg" class="md:col-span-9 font-title text-title-lg text-light-on-surface">Component &amp; Card Title</p>
+          </div>
+          <div class="p-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-baseline">
+            <span data-design-text-token="mono-sm" class="md:col-span-3 font-mono text-mono-sm text-light-on-surface-variant">body-md · 16px / 400</span>
+            <p data-design-text-token="body-md" class="md:col-span-9 font-body text-body-md text-light-on-surface-variant">Readable body copy constrained to 45–75 characters per line for effortless scanning.</p>
+          </div>
+          <div class="p-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-baseline">
+            <span data-design-text-token="mono-sm" class="md:col-span-3 font-mono text-mono-sm text-light-on-surface-variant">mono-md · 14px / 400</span>
+            <p data-design-text-token="mono-md" class="md:col-span-9 font-mono text-mono-md text-light-on-surface tabular-nums">WCAG 2.2 AA · 21.00:1 · aria-pressed=&#34;true&#34;</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Semantic Color & Elevation Tokens -->
+    <section aria-labelledby="tokens-heading" class="border-b border-light-outline-variant py-gutter-xl md:py-section bg-light-surface">
+      <div class="max-w-6xl mx-auto px-page-margin">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+          <div class="max-w-2xl">
+            <h2 id="tokens-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface mb-gutter-sm">
+              Semantic Color &amp; Surface Tokens
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Click any token card to copy its Tailwind token name. Colors are paired strictly with their matching foreground role.
+            </p>
+          </div>
+          <span id="token-copy-status" role="status" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-md py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface">
+            Click a token to copy
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <button type="button" data-copy-token="bg-light-primary text-light-on-primary" class="token-copy-btn text-left p-gutter-lg rounded-md border border-light-primary bg-light-primary text-light-on-primary flex flex-col gap-gutter-xs h-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <span data-design-text-token="title-md" class="font-title text-title-md">Primary Action</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">bg-light-primary · #000000</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm mt-auto pt-gutter-sm">21.00:1 on white</span>
+          </button>
+
+          <button type="button" data-copy-token="bg-accent text-on-accent" class="token-copy-btn text-left p-gutter-lg rounded-md border border-accent bg-accent text-on-accent flex flex-col gap-gutter-xs h-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <span data-design-text-token="title-md" class="font-title text-title-md">Focus &amp; Link Accent</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">bg-accent · #1D4ED8</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm mt-auto pt-gutter-sm">6.70:1 on white</span>
+          </button>
+
+          <button type="button" data-copy-token="bg-success text-on-success" class="token-copy-btn text-left p-gutter-lg rounded-md border border-success bg-success text-on-success flex flex-col gap-gutter-xs h-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <span data-design-text-token="title-md" class="font-title text-title-md">Success State</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">bg-success · #15803D</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm mt-auto pt-gutter-sm">5.02:1 on white</span>
+          </button>
+
+          <button type="button" data-copy-token="bg-error text-on-error" class="token-copy-btn text-left p-gutter-lg rounded-md border border-error bg-error text-on-error flex flex-col gap-gutter-xs h-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <span data-design-text-token="title-md" class="font-title text-title-md">Error State</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">bg-error · #BA1A1A</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm mt-auto pt-gutter-sm">6.47:1 on white</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Component Specimen Examples -->
+    <section aria-labelledby="specimens-heading" class="border-b border-light-outline-variant py-gutter-xl md:py-section bg-light-surface-container-low">
+      <div class="max-w-6xl mx-auto px-page-margin">
+        <div class="max-w-2xl mb-gutter-xl">
+          <h2 id="specimens-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface mb-gutter-sm">
+            Component Specimens &amp; States
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Live interactive examples of buttons, alert banners, badges, and disclosure patterns ready for reuse.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- Buttons & Status Badges -->
+          <article class="p-gutter-lg rounded-md border border-light-outline-variant bg-light-surface flex flex-col gap-gutter-md h-full">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Buttons &amp; Interactive States</h3>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" class="ds-demo-btn min-h-11 px-gutter-lg py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg border border-light-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                Primary Action
+              </button>
+              <button type="button" class="ds-demo-btn min-h-11 px-gutter-lg py-gutter-sm rounded-sm bg-light-surface text-light-on-surface font-label text-label-lg border border-light-outline hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                Secondary
+              </button>
+              <button type="button" class="ds-demo-btn inline-flex items-center gap-gutter-xs min-h-11 px-gutter-md py-gutter-sm rounded-full bg-light-surface text-light-on-surface font-label text-label-lg border border-light-outline hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                <span>Export Spec</span>
+              </button>
+              <button type="button" disabled class="min-h-11 px-gutter-lg py-gutter-sm rounded-sm bg-light-surface-container text-light-outline font-label text-label-lg border border-light-outline-variant cursor-not-allowed">
+                Disabled
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-sm bg-success text-on-success">AA Pass</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-sm bg-accent text-on-accent">Interactive</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-sm bg-error-container text-on-error-container">Validation Error</span>
+            </div>
+          </article>
+
+          <!-- Spacing & Corner Radius Visual Scale -->
+          <article class="p-gutter-lg rounded-md border border-light-outline-variant bg-light-surface flex flex-col gap-gutter-md h-full">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Spacing &amp; Shape Rhythm</h3>
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-md">
+                <span data-design-text-token="mono-sm" class="w-28 font-mono text-mono-sm text-light-on-surface-variant">gutter-sm (8px)</span>
+                <div class="h-3 w-2 bg-light-primary rounded-sm"></div>
+              </div>
+              <div class="flex items-center gap-gutter-md">
+                <span data-design-text-token="mono-sm" class="w-28 font-mono text-mono-sm text-light-on-surface-variant">gutter-md (16px)</span>
+                <div class="h-3 w-4 bg-light-primary rounded-sm"></div>
+              </div>
+              <div class="flex items-center gap-gutter-md">
+                <span data-design-text-token="mono-sm" class="w-28 font-mono text-mono-sm text-light-on-surface-variant">gutter-lg (24px)</span>
+                <div class="h-3 w-6 bg-light-primary rounded-sm"></div>
+              </div>
+              <div class="flex items-center gap-gutter-md">
+                <span data-design-text-token="mono-sm" class="w-28 font-mono text-mono-sm text-light-on-surface-variant">gutter-xl (32px)</span>
+                <div class="h-3 w-8 bg-light-primary rounded-sm"></div>
+              </div>
+              <div class="flex items-center gap-gutter-md">
+                <span data-design-text-token="mono-sm" class="w-28 font-mono text-mono-sm text-light-on-surface-variant">section (64px)</span>
+                <div class="h-3 w-16 bg-light-primary rounded-sm"></div>
+              </div>
+            </div>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant mt-auto pt-gutter-sm border-t border-light-outline-variant">
+              Radii: 4px (<code class="font-mono text-mono-sm">rounded-sm</code>) on controls, 8px (<code class="font-mono text-mono-sm">rounded-md</code>) on cards, 9999px on pills.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-light-surface pt-gutter-xl pb-24">
+    <div class="max-w-6xl mx-auto px-page-margin">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-light-outline-variant">
+        <div class="md:col-span-6 flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Inclusive by Design — Knowledge Series</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Shared design system powering all interactive accessibility, UX, HMI, and Design Thinking demonstrations.
+          </p>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Explore</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant">
+            <li><a href="../inclusive-by-design/InclusiveByDesign.html" class="text-accent hover:underline">Accessibility Showcase</a></li>
+            <li><a href="../ux-ui-senior-craft/UxUiSeniorCraft.html" class="text-accent hover:underline">UI / UX Senior Craft</a></li>
+            <li><a href="../hmi-human-factors/HmiHumanFactors.html" class="text-accent hover:underline">HMI &amp; Human Factors</a></li>
+            <li><a href="../ibm-design-thinking/IbmDesignThinking.html" class="text-accent hover:underline">IBM Design Thinking</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Contact</h3>
+          <a href="mailto:samdimmortal@gmail.com" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent hover:underline break-all">samdimmortal@gmail.com</a>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Hosted on GitHub Pages.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const live = document.getElementById('global-live-region');
+      const status = document.getElementById('token-copy-status');
+      function announce(msg) {
+        live.textContent = '';
+        setTimeout(() => { live.textContent = msg; }, 50);
+      }
+
+      document.querySelectorAll('.token-copy-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const token = btn.dataset.copyToken;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(token).catch(() => {});
+          }
+          status.textContent = `Copied: ${token}`;
+          announce(`Copied token ${token} to clipboard.`);
+        });
+      });
+
+      document.querySelectorAll('.ds-demo-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          announce(`Activated ${btn.textContent.trim()} specimen button.`);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

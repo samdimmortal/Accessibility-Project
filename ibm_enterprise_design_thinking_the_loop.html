@@ -1,0 +1,511 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IBM Enterprise Design Thinking — The Loop — Inclusive by Design</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#1D4ED8',
+        'on-accent': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#690005',
+        'swatch-black': '#000000',
+        'swatch-white': '#FFFFFF',
+        'swatch-grey': '#52525B',
+        'swatch-red': '#B91C1C',
+        'swatch-blue': '#1D4ED8',
+        'swatch-green': '#15803D',
+        'swatch-yellow': '#A16207',
+        'swatch-purple': '#7E22CE',
+        'light-primary': '#000000',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B1B1E',
+        'light-on-primary-container': '#F3F0F4',
+        'light-secondary': '#47464A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E4E1E6',
+        'light-on-secondary-container': '#1B1B1E',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#111111',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#111111',
+        'light-surface-container-low': '#F8F8F8',
+        'light-surface-container': '#F1F1F1',
+        'light-surface-container-high': '#E5E5E5',
+        'light-on-surface-variant': '#47464A',
+        'light-outline': '#5F5E61',
+        'light-outline-variant': '#D4D4D8',
+        'dark-primary': '#FFFFFF',
+        'dark-on-primary': '#000000',
+        'dark-primary-container': '#27272A',
+        'dark-on-primary-container': '#F4F4F5',
+        'dark-secondary': '#C8C5CA',
+        'dark-on-secondary': '#1B1B1E',
+        'dark-secondary-container': '#303033',
+        'dark-on-secondary-container': '#E4E1E6',
+        'dark-background': '#141313',
+        'dark-on-background': '#F4F4F5',
+        'dark-surface': '#141313',
+        'dark-on-surface': '#F4F4F5',
+        'dark-surface-container-low': '#1C1B1C',
+        'dark-surface-container': '#201F20',
+        'dark-surface-container-high': '#2B2A2A',
+        'dark-on-surface-variant': '#C8C5CA',
+        'dark-outline': '#919095',
+        'dark-outline-variant': '#3F3F46',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Libre Baskerville"', 'sans-serif'],
+        'headline': ['"Libre Baskerville"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-surface text-light-on-surface font-body antialiased selection:bg-accent selection:text-on-accent" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div id="global-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-gutter-md focus:py-gutter-sm focus:bg-light-primary focus:text-light-on-primary focus:rounded-sm focus:font-label focus:text-label-lg focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-accent">
+    Skip to main content
+  </a>
+
+  <!-- Shared Editorial Header -->
+  <header class="border-b border-light-outline-variant bg-light-surface">
+    <div class="max-w-6xl mx-auto px-page-margin py-gutter-lg">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-lg border-b border-light-outline-variant">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg font-bold tracking-tight text-light-on-surface mr-gutter-xs">
+            INCLUSIVE BY DESIGN
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm border border-light-outline bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="mono-sm">WCAG 2.2 AA</span>
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface-variant">
+            <span data-design-text-token="mono-sm">Enterprise Design Thinking</span>
+          </span>
+        </div>
+
+        <a href="../inclusive-by-design/InclusiveByDesign.html" class="inline-flex items-center justify-center gap-gutter-xs min-h-11 px-gutter-md py-gutter-sm rounded-full bg-light-surface text-light-on-surface font-label text-label-lg border border-light-outline hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Accessibility Showcase</span>
+        </a>
+      </div>
+
+      <!-- Cross-Page Navigation -->
+      <nav aria-label="Knowledge series pages" class="py-gutter-md border-b border-light-outline-variant">
+        <ul class="flex flex-wrap items-center gap-gutter-lg">
+          <li>
+            <a href="../inclusive-by-design/InclusiveByDesign.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">Accessibility Showcase</span>
+            </a>
+          </li>
+          <li>
+            <a href="../ux-ui-senior-craft/UxUiSeniorCraft.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">UI / UX Senior Craft</span>
+            </a>
+          </li>
+          <li>
+            <a href="../hmi-human-factors/HmiHumanFactors.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">HMI &amp; Human Factors</span>
+            </a>
+          </li>
+          <li>
+            <a href="IbmDesignThinking.html" aria-current="page" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface underline underline-offset-8 decoration-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">IBM Design Thinking</span>
+            </a>
+          </li>
+          <li>
+            <a href="../design-system-showcase/DesignSystemShowcase.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">Design System</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Editorial Hero -->
+      <div class="py-gutter-xl md:py-section max-w-3xl">
+        <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface tracking-tight text-balance mb-gutter-md">
+          IBM Enterprise Design Thinking: The Loop
+        </h1>
+        <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface-variant text-pretty mb-gutter-lg">
+          A continuous infinity model—Observe, Reflect, Make—built to align multidisciplinary teams around real human outcomes at scale.
+        </p>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface max-w-prose text-pretty">
+          Unlike linear waterfall gates, The Loop treats understanding and delivery as an unbroken conversation. Paired with Hills, Playbacks, and Sponsor Users, it gives senior designers a repeatable framework for navigating complex enterprise ambiguity.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="focus:outline-none">
+
+    <!-- Section 1: Interactive Infinity Loop Explorer -->
+    <section aria-labelledby="loop-heading" class="border-b border-light-outline-variant py-gutter-xl md:py-section bg-light-surface-container-low">
+      <div class="max-w-6xl mx-auto px-page-margin">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+          <div class="max-w-2xl">
+            <h2 id="loop-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface mb-gutter-sm">
+              The Infinity Loop: Observe · Reflect · Make
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Select any phase of the continuous loop to inspect its core activities, senior-level questions, and anti-patterns.
+            </p>
+          </div>
+          <div role="tablist" aria-label="IBM Design Thinking Loop phases" class="inline-flex flex-wrap gap-gutter-xs p-1 rounded-full border border-light-outline-variant bg-light-surface">
+            <button type="button" role="tab" aria-selected="true" data-loop="observe" class="loop-tab min-h-11 px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">1. Observe</button>
+            <button type="button" role="tab" aria-selected="false" data-loop="reflect" class="loop-tab min-h-11 px-gutter-md rounded-full text-light-on-surface font-label text-label-sm hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">2. Reflect</button>
+            <button type="button" role="tab" aria-selected="false" data-loop="make" class="loop-tab min-h-11 px-gutter-md rounded-full text-light-on-surface font-label text-label-sm hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">3. Make</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Infinity SVG Diagram Card -->
+          <div class="lg:col-span-6 p-gutter-xl rounded-md border border-light-outline-variant bg-light-surface flex flex-col items-center justify-center gap-gutter-md">
+            <svg viewBox="0 0 420 200" class="w-full max-w-md h-auto" role="img" aria-label="IBM Design Thinking Infinity Loop diagram showing Observe, Reflect, and Make">
+              <path d="M 110,45 C 45,45 45,155 110,155 C 165,155 210,100 210,100 C 210,100 255,45 310,45 C 375,45 375,155 310,155 C 255,155 210,100 210,100 C 210,100 165,45 110,45 Z" fill="none" stroke="#D4D4D8" stroke-width="8"></path>
+              <!-- Observe Node -->
+              <circle id="svg-observe-dot" cx="80" cy="100" r="24" fill="#000000" stroke="#1D4ED8" stroke-width="3"></circle>
+              <text x="80" y="104" text-anchor="middle" fill="#FFFFFF" font-family="Lato, sans-serif" font-size="11" font-weight="700">Observe</text>
+
+              <!-- Reflect Node -->
+              <circle id="svg-reflect-dot" cx="210" cy="100" r="24" fill="#FFFFFF" stroke="#5F5E61" stroke-width="2"></circle>
+              <text id="svg-reflect-text" x="210" y="104" text-anchor="middle" fill="#111111" font-family="Lato, sans-serif" font-size="11" font-weight="700">Reflect</text>
+
+              <!-- Make Node -->
+              <circle id="svg-make-dot" cx="340" cy="100" r="24" fill="#FFFFFF" stroke="#5F5E61" stroke-width="2"></circle>
+              <text id="svg-make-text" x="340" y="104" text-anchor="middle" fill="#111111" font-family="Lato, sans-serif" font-size="11" font-weight="700">Make</text>
+            </svg>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant text-center">
+              Teams move continuously between real-world observation, shared synthesis, and tangible prototyping.
+            </p>
+          </div>
+
+          <!-- Phase Detail Panel -->
+          <article class="lg:col-span-6 p-gutter-xl rounded-md border border-light-outline-variant bg-light-surface flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+              <h3 id="loop-phase-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
+                1. Observe — Immerse in the Real World
+              </h3>
+              <span id="loop-phase-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-sm border border-light-outline bg-light-surface-container-low">
+                Discovery
+              </span>
+            </div>
+            <p id="loop-phase-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Uncover real user behaviors, environmental constraints, and unspoken workarounds through contextual inquiry and Sponsor User sessions.
+            </p>
+            <div class="p-gutter-md rounded-sm border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Key Artifacts &amp; Rituals</span>
+              <span id="loop-phase-artifacts" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">
+                Empathy Maps · As-Is Scenario Map · Contextual Interviews · Telemetry Review
+              </span>
+            </div>
+            <p id="loop-phase-antipattern" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface mt-auto pt-gutter-sm border-t border-light-outline-variant">
+              <strong>Anti-pattern:</strong> Treating stakeholder assumptions as user evidence without watching real workflows.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: The Three Keys (Hills, Playbacks, Sponsor Users) -->
+    <section aria-labelledby="keys-heading" class="border-b border-light-outline-variant py-gutter-xl md:py-section bg-light-surface">
+      <div class="max-w-6xl mx-auto px-page-margin">
+        <div class="max-w-2xl mb-gutter-xl">
+          <h2 id="keys-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface mb-gutter-sm">
+            The Three Keys to Scale Alignment
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            How distributed engineering, design, and product teams stay synchronized without heavy bureaucracy.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+          <article class="p-gutter-lg rounded-md border border-light-outline-variant bg-light-surface flex flex-col gap-gutter-sm h-full">
+            <div class="flex items-center justify-between">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Hills</h3>
+              <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">landscape</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Statements of intent written as meaningful human outcomes—never as feature checklists.
+            </p>
+            <div class="mt-auto pt-gutter-sm border-t border-light-outline-variant font-mono text-mono-sm text-light-on-surface">
+              <strong>Who:</strong> Clinical nurse<br>
+              <strong>What:</strong> Triage alerts in &lt;15s<br>
+              <strong>Wow:</strong> Zero missed escalations
+            </div>
+          </article>
+
+          <article class="p-gutter-lg rounded-md border border-light-outline-variant bg-light-surface flex flex-col gap-gutter-sm h-full">
+            <div class="flex items-center justify-between">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Playbacks</h3>
+              <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">present_to_all</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Story-driven checkpoints (Zero, As-Is, To-Be, Delivery) that align stakeholders around user value rather than slide decks.
+            </p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface mt-auto pt-gutter-sm border-t border-light-outline-variant">
+              Focus on critique of user flow, edge cases, and technical feasibility.
+            </p>
+          </article>
+
+          <article class="p-gutter-lg rounded-md border border-light-outline-variant bg-light-surface flex flex-col gap-gutter-sm h-full">
+            <div class="flex items-center justify-between">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Sponsor Users</h3>
+              <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">groups</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Real domain practitioners embedded continuously from early sketches through production validation.
+            </p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface mt-auto pt-gutter-sm border-t border-light-outline-variant">
+              Replaces fictional personas with continuous, grounded domain feedback.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Hill Builder -->
+    <section aria-labelledby="hill-builder-heading" class="border-b border-light-outline-variant py-gutter-xl md:py-section bg-light-surface-container-low">
+      <div class="max-w-6xl mx-auto px-page-margin">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
+            <h2 id="hill-builder-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
+              Interactive Hill Statement Builder
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Practice framing a release around an outcome (Who + What + Wow) instead of an implementation spec.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 p-gutter-xl rounded-md border border-light-outline-variant bg-light-surface flex flex-col gap-gutter-md">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="hill-who" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Who (User)</label>
+                <input id="hill-who" type="text" value="A screen-reader user" class="min-h-11 px-gutter-md rounded-sm border border-light-outline bg-light-surface font-body text-body-md focus:border-accent focus:ring-accent">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="hill-what" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">What (Action)</label>
+                <input id="hill-what" type="text" value="complete form validation" class="min-h-11 px-gutter-md rounded-sm border border-light-outline bg-light-surface font-body text-body-md focus:border-accent focus:ring-accent">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="hill-wow" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Wow (Outcome)</label>
+                <input id="hill-wow" type="text" value="in under 30 seconds with zero visual cues" class="min-h-11 px-gutter-md rounded-sm border border-light-outline bg-light-surface font-body text-body-md focus:border-accent focus:ring-accent">
+              </div>
+            </div>
+
+            <div class="p-gutter-lg rounded-sm border border-light-outline-variant bg-light-surface-container-low">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block mb-1">Generated Hill Statement</span>
+              <p id="hill-output" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface text-pretty">
+                A screen-reader user can complete form validation in under 30 seconds with zero visual cues.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-light-surface pt-gutter-xl pb-24">
+    <div class="max-w-6xl mx-auto px-page-margin">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-light-outline-variant">
+        <div class="md:col-span-6 flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Inclusive by Design — Knowledge Series</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Built with semantic HTML5, WCAG 2.2 AA contrast tokens, and IBM Enterprise Design Thinking alignment practices.
+          </p>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Explore</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant">
+            <li><a href="../inclusive-by-design/InclusiveByDesign.html" class="text-accent hover:underline">Accessibility Showcase</a></li>
+            <li><a href="../ux-ui-senior-craft/UxUiSeniorCraft.html" class="text-accent hover:underline">UI / UX Senior Craft</a></li>
+            <li><a href="../hmi-human-factors/HmiHumanFactors.html" class="text-accent hover:underline">HMI &amp; Human Factors</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Contact</h3>
+          <a href="mailto:samdimmortal@gmail.com" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent hover:underline break-all">samdimmortal@gmail.com</a>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Hosted on GitHub Pages.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const live = document.getElementById('global-live-region');
+      function announce(msg) {
+        live.textContent = '';
+        setTimeout(() => { live.textContent = msg; }, 50);
+      }
+
+      const loopTabs = Array.from(document.querySelectorAll('.loop-tab'));
+      const loopData = {
+        observe: {
+          title: '1. Observe — Immerse in the Real World',
+          badge: 'Discovery',
+          desc: 'Uncover real user behaviors, environmental constraints, and unspoken workarounds through contextual inquiry and Sponsor User sessions.',
+          artifacts: 'Empathy Maps · As-Is Scenario Map · Contextual Interviews · Telemetry Review',
+          anti: '<strong>Anti-pattern:</strong> Treating stakeholder assumptions as user evidence without watching real workflows.'
+        },
+        reflect: {
+          title: '2. Reflect — Come Together & Align',
+          badge: 'Synthesis',
+          desc: 'Synthesize raw observations into shared team understanding, identify root-cause friction, and commit to measurable Hills.',
+          artifacts: 'Big Ideas · Prioritization Grid · Hills Alignment · Zero/As-Is Playback',
+          anti: '<strong>Anti-pattern:</strong> Skipping synthesis and jumping straight from interviews into feature wishlists.'
+        },
+        make: {
+          title: '3. Make — Give Concrete Form to Ideas',
+          badge: 'Prototyping',
+          desc: 'Turn hypotheses into testable prototypes—paper sketches, coded components, or interactive flows—to validate with Sponsor Users fast.',
+          artifacts: 'To-Be Storyboard · Interactive Prototype · Usability Test · To-Be Playback',
+          anti: '<strong>Anti-pattern:</strong> Polishing high-fidelity visuals before validating the underlying task flow.'
+        }
+      };
+
+      function highlightSvgNode(phase) {
+        const nodes = {
+          observe: { dot: 'svg-observe-dot', text: null },
+          reflect: { dot: 'svg-reflect-dot', text: 'svg-reflect-text' },
+          make: { dot: 'svg-make-dot', text: 'svg-make-text' }
+        };
+        ['observe', 'reflect', 'make'].forEach((k) => {
+          const dot = document.getElementById(nodes[k].dot);
+          const txt = nodes[k].text ? document.getElementById(nodes[k].text) : dot.nextElementSibling;
+          const active = k === phase;
+          dot.setAttribute('fill', active ? '#000000' : '#FFFFFF');
+          dot.setAttribute('stroke', active ? '#1D4ED8' : '#5F5E61');
+          dot.setAttribute('stroke-width', active ? '3' : '2');
+          if (txt && txt.tagName.toLowerCase() === 'text') {
+            txt.setAttribute('fill', active ? '#FFFFFF' : '#111111');
+          }
+        });
+      }
+
+      loopTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const phase = tab.dataset.loop;
+          loopTabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.classList.toggle('bg-light-primary', active);
+            t.classList.toggle('text-light-on-primary', active);
+            t.classList.toggle('text-light-on-surface', !active);
+          });
+          const d = loopData[phase];
+          document.getElementById('loop-phase-title').textContent = d.title;
+          document.getElementById('loop-phase-badge').textContent = d.badge;
+          document.getElementById('loop-phase-desc').textContent = d.desc;
+          document.getElementById('loop-phase-artifacts').textContent = d.artifacts;
+          document.getElementById('loop-phase-antipattern').innerHTML = d.anti;
+          highlightSvgNode(phase);
+          announce(`Selected ${d.title}`);
+        });
+      });
+
+      const whoInput = document.getElementById('hill-who');
+      const whatInput = document.getElementById('hill-what');
+      const wowInput = document.getElementById('hill-wow');
+      const hillOutput = document.getElementById('hill-output');
+      function updateHill() {
+        const who = whoInput.value.trim() || 'A user';
+        const what = whatInput.value.trim() || 'complete the task';
+        const wow = wowInput.value.trim() || 'effortlessly';
+        hillOutput.textContent = `${who} can ${what} ${wow}.`;
+      }
+      [whoInput, whatInput, wowInput].forEach((el) => el.addEventListener('input', updateHill));
+    })();
+  </script>
+
+
+</body></html>
