@@ -1,0 +1,419 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medical &amp; Healthcare UX — Inclusive by Design</title>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+  <link href="assets/css/styles.css" rel="stylesheet">
+</head>
+<body class="min-h-[1024px] bg-light-surface text-light-on-surface font-body antialiased selection:bg-accent selection:text-on-accent" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div id="global-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-gutter-md focus:py-gutter-sm focus:bg-light-primary focus:text-light-on-primary focus:rounded-sm focus:font-label focus:text-label-lg focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-accent">
+    Skip to main content
+  </a>
+
+  <!-- Shared Editorial Header -->
+  <header class="border-b border-light-outline-variant bg-light-surface">
+    <div class="max-w-6xl mx-auto px-page-margin py-gutter-lg">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-lg border-b border-light-outline-variant">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg font-bold tracking-tight text-light-on-surface mr-gutter-xs">
+            INCLUSIVE BY DESIGN
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm border border-light-outline bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="mono-sm">WCAG 2.2 AA</span>
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface-variant">
+            <span data-design-text-token="mono-sm">IEC 62366 · FDA HFE</span>
+          </span>
+        </div>
+
+        <a href="index.html" class="inline-flex items-center justify-center gap-gutter-xs min-h-11 px-gutter-md py-gutter-sm rounded-full bg-light-surface text-light-on-surface font-label text-label-lg border border-light-outline hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Accessibility Showcase</span>
+        </a>
+      </div>
+
+      <!-- Cross-Page Navigation -->
+      <nav aria-label="Knowledge series pages" class="py-gutter-md border-b border-light-outline-variant">
+        <ul class="flex flex-wrap items-center gap-gutter-md">
+          <li>
+            <a href="index.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">Accessibility Showcase</span>
+            </a>
+          </li>
+          <li>
+            <a href="ux-ui-senior-craft.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">UI / UX Senior Craft</span>
+            </a>
+          </li>
+          <li>
+            <a href="hmi-human-factors.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">HMI &amp; Human Factors</span>
+            </a>
+          </li>
+          <li>
+            <a href="ibm-design-thinking.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">IBM Design Thinking</span>
+            </a>
+          </li>
+          <li>
+            <a href="design-system-showcase.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">Design System</span>
+            </a>
+          </li>
+          <li>
+            <a href="medical-ux.html" aria-current="page" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface underline underline-offset-8 decoration-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">Medical UX</span>
+            </a>
+          </li>
+          <li>
+            <a href="ux-interviews-research.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">Interviews &amp; Flowcharts</span>
+            </a>
+          </li>
+          <li>
+            <a href="skills-toolchain.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">Skills &amp; Toolchain</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Editorial Hero -->
+      <div class="py-gutter-xl md:py-section max-w-3xl">
+        <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface tracking-tight text-balance mb-gutter-md">
+          Medical &amp; Healthcare UX
+        </h1>
+        <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface-variant text-pretty mb-gutter-lg">
+          Safety-critical clinical interfaces engineered under IEC 62366, FDA Human Factors, and zero-error medication ergonomics.
+        </p>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface max-w-prose text-pretty">
+          In healthcare, usability defects become patient-safety events. Senior medical UX designers mitigate alarm fatigue, prevent look-alike/sound-alike dosing slips, and design legible interfaces for gloved hands and high-stress clinical environments.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="focus:outline-none">
+
+    <!-- Section 1: Interactive Clinical Alarm Fatigue & Triage Simulator -->
+    <section aria-labelledby="alarm-heading" class="border-b border-light-outline-variant py-gutter-xl md:py-section bg-light-surface-container-low">
+      <div class="max-w-6xl mx-auto px-page-margin">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+          <div class="max-w-2xl">
+            <h2 id="alarm-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface mb-gutter-sm">
+              Alarm Hierarchy &amp; Clinical Triage Lab
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Switch alarm priorities to inspect how redundant coding (shape + text + contrast + ARIA) prevents alarm fatigue while ensuring critical escalations stand out.
+            </p>
+          </div>
+          <div role="tablist" aria-label="Clinical alarm severity" class="inline-flex flex-wrap gap-gutter-xs p-1 rounded-full border border-light-outline-variant bg-light-surface">
+            <button type="button" role="tab" aria-selected="true" data-alarm="routine" class="alarm-tab min-h-11 px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Routine</button>
+            <button type="button" role="tab" aria-selected="false" data-alarm="advisory" class="alarm-tab min-h-11 px-gutter-md rounded-full text-light-on-surface font-label text-label-sm hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Advisory</button>
+            <button type="button" role="tab" aria-selected="false" data-alarm="critical" class="alarm-tab min-h-11 px-gutter-md rounded-full text-light-on-surface font-label text-label-sm hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Critical</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <div class="lg:col-span-7 p-gutter-xl rounded-md border border-light-outline-variant bg-light-surface flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">BED 04 · ICU TELEMETRY MONITOR</span>
+              <span id="alarm-badge" data-design-text-token="mono-sm" class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm px-gutter-sm py-0.5 rounded-sm bg-success text-on-success">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">check_circle</span>
+                <span>Nominal</span>
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+              <div class="p-gutter-md rounded-sm border border-light-outline-variant bg-light-surface-container-low">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Heart Rate (BPM)</span>
+                <span id="vital-hr" data-design-text-token="headline-lg" class="font-mono text-headline-lg-mobile md:text-headline-lg text-light-on-surface tabular-nums">72</span>
+              </div>
+              <div class="p-gutter-md rounded-sm border border-light-outline-variant bg-light-surface-container-low">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">SpO2 (%)</span>
+                <span id="vital-spo2" data-design-text-token="headline-lg" class="font-mono text-headline-lg-mobile md:text-headline-lg text-light-on-surface tabular-nums">98%</span>
+              </div>
+              <div class="p-gutter-md rounded-sm border border-light-outline-variant bg-light-surface-container-low">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">NIBP (mmHg)</span>
+                <span id="vital-bp" data-design-text-token="headline-lg" class="font-mono text-headline-lg-mobile md:text-headline-lg text-light-on-surface tabular-nums">118/76</span>
+              </div>
+            </div>
+
+            <div id="alarm-banner" class="p-gutter-md rounded-sm border border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-gutter-md">
+              <p id="alarm-message" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+                All vitals within target baseline. No audio chime emitted to preserve ward quietness.
+              </p>
+            </div>
+          </div>
+
+          <article class="lg:col-span-5 p-gutter-xl rounded-md border border-light-outline-variant bg-light-surface flex flex-col gap-gutter-sm">
+            <h3 id="alarm-rule-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
+              IEC 60601-1-8: Low-Noise Baseline
+            </h3>
+            <p id="alarm-rule-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Routine telemetry stays calm and low-salience so clinicians do not suffer desensitization when true emergencies occur.
+            </p>
+            <ul id="alarm-rule-list" class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface pt-gutter-sm border-t border-light-outline-variant">
+              <li>• Reserve red exclusively for life-critical states.</li>
+              <li>• Use tabular numerals so rapid vital updates stay aligned.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Medication Safety & Use-Related Risk (uFMEA) -->
+    <section aria-labelledby="med-safety-heading" class="border-b border-light-outline-variant py-gutter-xl md:py-section bg-light-surface">
+      <div class="max-w-6xl mx-auto px-page-margin">
+        <div class="max-w-3xl mb-gutter-xl">
+          <h2 id="med-safety-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface mb-gutter-sm">
+            Medication Safety &amp; Error-Proofing
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Three high-impact clinical UX patterns required by FDA Human Factors Engineering guidance.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+          <article class="p-gutter-lg rounded-md border border-light-outline-variant bg-light-surface flex flex-col gap-gutter-sm h-full">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Tall-Man Lettering (LASA)</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Distinguish look-alike, sound-alike drug names visually in order sets and barcode scan confirmations.
+            </p>
+            <div class="mt-auto p-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface">
+              predni<strong>SONE</strong> vs. predniso<strong>LONE</strong><br>
+              hydr<strong>OXY</strong>zine vs. hydr<strong>ALA</strong>zine
+            </div>
+          </article>
+
+          <article class="p-gutter-lg rounded-md border border-light-outline-variant bg-light-surface flex flex-col gap-gutter-sm h-full">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Gloved-Hand Ergonomics</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Double-gloved clinicians lose tactile precision on touchscreens. Enforce 48px+ targets with 16px+ dead-zone spacing around destructive actions.
+            </p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface mt-auto pt-gutter-sm border-t border-light-outline-variant">
+              Never place “Cancel” and “Administer Bolus” adjacent without visual separation.
+            </p>
+          </article>
+
+          <article class="p-gutter-lg rounded-md border border-light-outline-variant bg-light-surface flex flex-col gap-gutter-sm h-full">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Zero-Ambiguity Dosing Units</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Eliminate trailing zeros (<code class="font-mono text-mono-sm">5.0 mg</code>) and naked decimals (<code class="font-mono text-mono-sm">.5 mg</code>) that cause 10x overdose errors.
+            </p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface mt-auto pt-gutter-sm border-t border-light-outline-variant">
+              Always format as <code class="font-mono text-mono-sm">5 mg</code> and <code class="font-mono text-mono-sm">0.5 mg</code> with explicit weight-based math shown.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive 5-Rights Verification Workflow -->
+    <section aria-labelledby="five-rights-heading" class="border-b border-light-outline-variant py-gutter-xl md:py-section bg-light-surface-container-low">
+      <div class="max-w-6xl mx-auto px-page-margin">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
+            <h2 id="five-rights-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
+              EHR 5-Rights Verification Check
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Test how a clinical safety gate enforces all five verification checks before unlocking the final administration action.
+            </p>
+            <button id="med-administer-btn" type="button" disabled class="mt-gutter-sm inline-flex items-center justify-center min-h-11 px-gutter-lg py-gutter-sm rounded-sm bg-light-surface-container text-light-outline font-label text-label-lg border border-light-outline-variant cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+              Confirm Administration (0 / 5 Verified)
+            </button>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <label class="flex items-center gap-gutter-sm p-gutter-md rounded-md border border-light-outline-variant bg-light-surface cursor-pointer">
+              <input type="checkbox" class="med-check w-5 h-5 rounded-sm border-light-outline text-accent focus:ring-accent">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">1. Right Patient (MRN)</span>
+            </label>
+            <label class="flex items-center gap-gutter-sm p-gutter-md rounded-md border border-light-outline-variant bg-light-surface cursor-pointer">
+              <input type="checkbox" class="med-check w-5 h-5 rounded-sm border-light-outline text-accent focus:ring-accent">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">2. Right Medication</span>
+            </label>
+            <label class="flex items-center gap-gutter-sm p-gutter-md rounded-md border border-light-outline-variant bg-light-surface cursor-pointer">
+              <input type="checkbox" class="med-check w-5 h-5 rounded-sm border-light-outline text-accent focus:ring-accent">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">3. Right Dose (0.5 mg)</span>
+            </label>
+            <label class="flex items-center gap-gutter-sm p-gutter-md rounded-md border border-light-outline-variant bg-light-surface cursor-pointer">
+              <input type="checkbox" class="med-check w-5 h-5 rounded-sm border-light-outline text-accent focus:ring-accent">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">4. Right Route (IV)</span>
+            </label>
+            <label class="flex items-center gap-gutter-sm p-gutter-md rounded-md border border-light-outline-variant bg-light-surface cursor-pointer sm:col-span-2">
+              <input type="checkbox" class="med-check w-5 h-5 rounded-sm border-light-outline text-accent focus:ring-accent">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">5. Right Time (Due Now)</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-light-surface pt-gutter-xl pb-24">
+    <div class="max-w-6xl mx-auto px-page-margin">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-light-outline-variant">
+        <div class="md:col-span-6 flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Inclusive by Design — Knowledge Series</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Built with semantic HTML5, WCAG 2.2 AA contrast tokens, and safety-critical clinical ergonomics.
+          </p>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Explore</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant">
+            <li><a href="index.html" class="text-accent hover:underline">Accessibility Showcase</a></li>
+            <li><a href="hmi-human-factors.html" class="text-accent hover:underline">HMI &amp; Human Factors</a></li>
+            <li><a href="ux-interviews-research.html" class="text-accent hover:underline">Interviews &amp; Flowcharts</a></li>
+            <li><a href="design-system-showcase.html" class="text-accent hover:underline">Design System</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Contact</h3>
+          <a href="mailto:samdimmortal@gmail.com" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent hover:underline break-all">samdimmortal@gmail.com</a>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Hosted on GitHub Pages.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const live = document.getElementById('global-live-region');
+      function announce(msg) {
+        live.textContent = '';
+        setTimeout(() => { live.textContent = msg; }, 50);
+      }
+
+      const alarmTabs = Array.from(document.querySelectorAll('.alarm-tab'));
+      const alarmStates = {
+        routine: {
+          badgeClass: 'inline-flex items-center gap-gutter-xs font-mono text-mono-sm px-gutter-sm py-0.5 rounded-sm bg-success text-on-success',
+          icon: 'check_circle',
+          label: 'Nominal',
+          hr: '72',
+          spo2: '98%',
+          bp: '118/76',
+          msg: 'All vitals within target baseline. No audio chime emitted to preserve ward quietness.',
+          title: 'IEC 60601-1-8: Low-Noise Baseline',
+          desc: 'Routine telemetry stays calm and low-salience so clinicians do not suffer desensitization when true emergencies occur.',
+          list: [
+            '&bull; Reserve red exclusively for life-critical states.',
+            '&bull; Use tabular numerals so rapid vital updates stay aligned.'
+          ]
+        },
+        advisory: {
+          badgeClass: 'inline-flex items-center gap-gutter-xs font-mono text-mono-sm px-gutter-sm py-0.5 rounded-sm bg-accent text-on-accent',
+          icon: 'info',
+          label: 'Advisory',
+          hr: '104',
+          spo2: '93%',
+          bp: '138/88',
+          msg: 'Advisory: SpO2 trending down (93%). Verify pulse-oximeter sensor placement before escalating.',
+          title: 'Medium Priority: Actionable Context',
+          desc: 'Advisory states surface probable causes and non-disruptive visual cues without blocking active charting.',
+          list: [
+            '&bull; Pair trend direction with sensor-check guidance.',
+            '&bull; Avoid modal popups that interrupt medication charting.'
+          ]
+        },
+        critical: {
+          badgeClass: 'inline-flex items-center gap-gutter-xs font-mono text-mono-sm px-gutter-sm py-0.5 rounded-sm bg-error text-on-error',
+          icon: 'warning',
+          label: 'Critical',
+          hr: '142',
+          spo2: '84%',
+          bp: '82/50',
+          msg: 'CRITICAL DESATURATION & HYPOTENSION: Immediate bedside assessment required.',
+          title: 'High Priority: Redundant Multimodal Alert',
+          desc: 'Life-critical alarms combine high-contrast error surfaces, distinct warning iconography, and assertive live-region announcements.',
+          list: [
+            '&bull; Never rely on color alone—pair icon + uppercase label.',
+            '&bull; Provide a single, 48px+ Silence/Acknowledge control.'
+          ]
+        }
+      };
+
+      alarmTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const key = tab.dataset.alarm;
+          alarmTabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.classList.toggle('bg-light-primary', active);
+            t.classList.toggle('text-light-on-primary', active);
+            t.classList.toggle('text-light-on-surface', !active);
+          });
+          const s = alarmStates[key];
+          const badge = document.getElementById('alarm-badge');
+          badge.className = s.badgeClass;
+          badge.innerHTML = `<span class="material-symbols-outlined text-label-lg" aria-hidden="true">${s.icon}</span><span>${s.label}</span>`;
+          document.getElementById('vital-hr').textContent = s.hr;
+          document.getElementById('vital-spo2').textContent = s.spo2;
+          document.getElementById('vital-bp').textContent = s.bp;
+          document.getElementById('alarm-message').textContent = s.msg;
+          document.getElementById('alarm-rule-title').textContent = s.title;
+          document.getElementById('alarm-rule-desc').textContent = s.desc;
+          document.getElementById('alarm-rule-list').innerHTML = s.list.map((li) => `<li>${li}</li>`).join('');
+          announce(`${s.label} alarm state active. ${s.msg}`);
+        });
+      });
+
+      const medChecks = Array.from(document.querySelectorAll('.med-check'));
+      const medBtn = document.getElementById('med-administer-btn');
+      medChecks.forEach((cb) => {
+        cb.addEventListener('change', () => {
+          const count = medChecks.filter((c) => c.checked).length;
+          const ready = count === medChecks.length;
+          medBtn.disabled = !ready;
+          if (ready) {
+            medBtn.className = 'mt-gutter-sm inline-flex items-center justify-center min-h-11 px-gutter-lg py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg border border-light-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent';
+            medBtn.textContent = 'Confirm Administration (5 / 5 Verified)';
+          } else {
+            medBtn.className = 'mt-gutter-sm inline-flex items-center justify-center min-h-11 px-gutter-lg py-gutter-sm rounded-sm bg-light-surface-container text-light-outline font-label text-label-lg border border-light-outline-variant cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent';
+            medBtn.textContent = `Confirm Administration (${count} / 5 Verified)`;
+          }
+          announce(`${count} of 5 medication rights verified.`);
+        });
+      });
+      medBtn.addEventListener('click', () => {
+        if (!medBtn.disabled) {
+          announce('All 5 medication rights verified. Administration logged.');
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

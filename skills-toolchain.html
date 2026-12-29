@@ -1,0 +1,440 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills, Domain Matrix &amp; Toolchain — Inclusive by Design</title>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+  <link href="assets/css/styles.css" rel="stylesheet">
+</head>
+<body class="min-h-[1024px] bg-light-surface text-light-on-surface font-body antialiased selection:bg-accent selection:text-on-accent" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div id="global-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-gutter-md focus:py-gutter-sm focus:bg-light-primary focus:text-light-on-primary focus:rounded-sm focus:font-label focus:text-label-lg focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-accent">
+    Skip to main content
+  </a>
+
+  <!-- Shared Editorial Header -->
+  <header class="border-b border-light-outline-variant bg-light-surface">
+    <div class="max-w-6xl mx-auto px-page-margin py-gutter-lg">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-lg border-b border-light-outline-variant">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg font-bold tracking-tight text-light-on-surface mr-gutter-xs">
+            INCLUSIVE BY DESIGN
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm border border-light-outline bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="mono-sm">WCAG 2.2 AA</span>
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface-variant">
+            <span data-design-text-token="mono-sm">Capabilities &amp; Stack</span>
+          </span>
+        </div>
+
+        <a href="index.html" class="inline-flex items-center justify-center gap-gutter-xs min-h-11 px-gutter-md py-gutter-sm rounded-full bg-light-surface text-light-on-surface font-label text-label-lg border border-light-outline hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Accessibility Showcase</span>
+        </a>
+      </div>
+
+      <!-- Cross-Page Navigation -->
+      <nav aria-label="Knowledge series pages" class="py-gutter-md border-b border-light-outline-variant">
+        <ul class="flex flex-wrap items-center gap-gutter-md">
+          <li>
+            <a href="index.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">Accessibility Showcase</span>
+            </a>
+          </li>
+          <li>
+            <a href="ux-ui-senior-craft.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">UI / UX Senior Craft</span>
+            </a>
+          </li>
+          <li>
+            <a href="hmi-human-factors.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">HMI &amp; Human Factors</span>
+            </a>
+          </li>
+          <li>
+            <a href="ibm-design-thinking.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">IBM Design Thinking</span>
+            </a>
+          </li>
+          <li>
+            <a href="design-system-showcase.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">Design System</span>
+            </a>
+          </li>
+          <li>
+            <a href="medical-ux.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">Medical UX</span>
+            </a>
+          </li>
+          <li>
+            <a href="ux-interviews-research.html" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface-variant hover:text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">Interviews &amp; Flowcharts</span>
+            </a>
+          </li>
+          <li>
+            <a href="skills-toolchain.html" aria-current="page" class="inline-flex items-center min-h-11 font-label text-label-lg text-light-on-surface underline underline-offset-8 decoration-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+              <span data-design-text-token="label-lg">Skills &amp; Toolchain</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Editorial Hero -->
+      <div class="py-gutter-xl md:py-section max-w-3xl">
+        <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface tracking-tight text-balance mb-gutter-md">
+          Skills, Clinical Domain &amp; Toolchain
+        </h1>
+        <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface-variant text-pretty mb-gutter-lg">
+          End-to-end capabilities spanning Product Strategy, UX/UI Craft, Healthcare &amp; Medical Device Systems, and a 34-tool delivery stack.
+        </p>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface max-w-prose text-pretty">
+          Filter by discipline or search any skill and platform below to inspect how product leadership, clinical human factors, and rapid engineering tools connect in practice.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="focus:outline-none">
+
+    <!-- Section 1: Interactive Filter Bar & Core Competency Matrix -->
+    <section aria-labelledby="matrix-heading" class="border-b border-light-outline-variant py-gutter-xl md:py-section bg-light-surface-container-low">
+      <div class="max-w-6xl mx-auto px-page-margin">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md mb-gutter-lg">
+          <div class="max-w-2xl">
+            <h2 id="matrix-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface mb-gutter-sm">
+              Competency Matrix
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Three core pillars uniting digital health product management, inclusive UX/UI design, and regulated clinical environments.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
+            <label for="skill-search" class="sr-only">Filter skills or tools</label>
+            <input id="skill-search" type="search" placeholder="Filter skills or tools..." class="min-h-11 px-gutter-md py-gutter-xs rounded-sm border border-light-outline bg-light-surface font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-accent focus:ring-accent">
+            <span id="filter-count" data-design-text-token="mono-sm" class="inline-flex items-center justify-center min-h-11 px-gutter-md rounded-sm border border-light-outline-variant bg-light-surface font-mono text-mono-sm text-light-on-surface tabular-nums">
+              70 items
+            </span>
+          </div>
+        </div>
+
+        <!-- Discipline Filter Tabs -->
+        <div role="tablist" aria-label="Filter by discipline" class="inline-flex flex-wrap gap-gutter-xs p-1 rounded-full border border-light-outline-variant bg-light-surface mb-gutter-xl">
+          <button type="button" role="tab" aria-selected="true" data-filter="all" class="domain-tab min-h-11 px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">All Disciplines</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="pm" class="domain-tab min-h-11 px-gutter-md rounded-full text-light-on-surface font-label text-label-sm hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Product Management (12)</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="ux" class="domain-tab min-h-11 px-gutter-md rounded-full text-light-on-surface font-label text-label-sm hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">UX / UI Design (16)</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="clinical" class="domain-tab min-h-11 px-gutter-md rounded-full text-light-on-surface font-label text-label-sm hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Healthcare &amp; Clinical (8)</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="tools" class="domain-tab min-h-11 px-gutter-md rounded-full text-light-on-surface font-label text-label-sm hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Tools &amp; Platforms (34)</button>
+        </div>
+
+        <!-- 3-Column Competency Cards -->
+        <div id="competency-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+
+          <!-- Pillar 1: Product Management -->
+          <article data-pillar="pm" class="pillar-card p-gutter-xl rounded-md border border-light-outline-variant bg-light-surface flex flex-col gap-gutter-md h-full">
+            <div class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Product Management</h3>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">12 Skills</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Aligning clinical stakeholder needs, regulatory risk, and roadmaps across digital health and medical SaaS platforms.
+            </p>
+            <ul class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+              <li data-skill="Product Strategy" class="skill-chip px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Product Strategy</li>
+              <li data-skill="Healthcare Product Strategy" class="skill-chip px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Healthcare Product Strategy</li>
+              <li data-skill="Roadmapping" class="skill-chip px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Roadmapping</li>
+              <li data-skill="Stakeholder Management" class="skill-chip px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Stakeholder Management</li>
+              <li data-skill="Clinical Stakeholder Interviews" class="skill-chip px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Clinical Stakeholder Interviews</li>
+              <li data-skill="Market Analysis" class="skill-chip px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Market Analysis</li>
+              <li data-skill="Agile Methodologies" class="skill-chip px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Agile Methodologies</li>
+              <li data-skill="Cross-Functional Team Leadership" class="skill-chip px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Cross-Functional Team Leadership</li>
+              <li data-skill="Risk Management" class="skill-chip px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Risk Management</li>
+              <li data-skill="Product Lifecycle Management" class="skill-chip px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Product Lifecycle Management</li>
+              <li data-skill="Digital Health Platforms" class="skill-chip px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Digital Health Platforms</li>
+              <li data-skill="Medical SaaS Platforms" class="skill-chip px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Medical SaaS Platforms</li>
+            </ul>
+          </article>
+
+          <!-- Pillar 2: UX/UI Design -->
+          <article data-pillar="ux" class="pillar-card p-gutter-xl rounded-md border border-light-outline-variant bg-light-surface flex flex-col gap-gutter-md h-full">
+            <div class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">UX / UI Design</h3>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">16 Skills</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Research-backed interaction architecture, WCAG 2.2 AA accessibility, health data visualization, and medical usability testing.
+            </p>
+            <ul class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+              <li data-skill="User Research" class="skill-chip px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface">User Research</li>
+              <li data-skill="User Interviews" class="skill-chip px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface">User Interviews</li>
+              <li data-skill="Personas" class="skill-chip px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Personas</li>
+              <li data-skill="Storyboarding" class="skill-chip px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Storyboarding</li>
+              <li data-skill="Journey Mapping" class="skill-chip px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Journey Mapping</li>
+              <li data-skill="Patient Journey Mapping" class="skill-chip px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Patient Journey Mapping</li>
+              <li data-skill="Usability Testing" class="skill-chip px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Usability Testing</li>
+              <li data-skill="Usability Testing for Medical Systems" class="skill-chip px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Usability Testing for Medical Systems</li>
+              <li data-skill="Rapid Prototyping" class="skill-chip px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Rapid Prototyping</li>
+              <li data-skill="Design Strategy" class="skill-chip px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Design Strategy</li>
+              <li data-skill="Information Architecture" class="skill-chip px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Information Architecture</li>
+              <li data-skill="Visual Design" class="skill-chip px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Visual Design</li>
+              <li data-skill="A/B Testing" class="skill-chip px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface">A/B Testing</li>
+              <li data-skill="Web Audit" class="skill-chip px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Web Audit</li>
+              <li data-skill="WCAG 2.2 AA" class="skill-chip px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface">WCAG 2.2 AA</li>
+              <li data-skill="Health Data Visualization" class="skill-chip px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Health Data Visualization</li>
+            </ul>
+          </article>
+
+          <!-- Pillar 3: Healthcare & Clinical Design -->
+          <article data-pillar="clinical" class="pillar-card p-gutter-xl rounded-md border border-light-outline-variant bg-light-surface flex flex-col gap-gutter-md h-full">
+            <div class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Healthcare &amp; Clinical</h3>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">8 Skills</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Human factors engineering for embedded medical devices, remote patient monitoring, and HIPAA/GDPR-aware service design.
+            </p>
+            <ul class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+              <li data-skill="Clinical Workflow Analysis" class="skill-chip px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Clinical Workflow Analysis</li>
+              <li data-skill="Workflow Optimization in Clinical Environments" class="skill-chip px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Workflow Optimization in Clinical Environments</li>
+              <li data-skill="Medical Device UX" class="skill-chip px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Medical Device UX</li>
+              <li data-skill="Embedded Interface Design (Medical Devices)" class="skill-chip px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Embedded Interface Design (Medical Devices)</li>
+              <li data-skill="Healthcare Service Design" class="skill-chip px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Healthcare Service Design</li>
+              <li data-skill="Remote Patient Monitoring UX" class="skill-chip px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Remote Patient Monitoring UX</li>
+              <li data-skill="Human Factors in Healthcare" class="skill-chip px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Human Factors in Healthcare</li>
+              <li data-skill="Healthcare Compliance Awareness (HIPAA / GDPR)" class="skill-chip px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Healthcare Compliance Awareness (HIPAA / GDPR)</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Toolchain Directory -->
+    <section aria-labelledby="tools-heading" class="border-b border-light-outline-variant py-gutter-xl md:py-section bg-light-surface">
+      <div class="max-w-6xl mx-auto px-page-margin">
+        <div class="max-w-3xl mb-gutter-xl">
+          <h2 id="tools-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface mb-gutter-sm">
+            Interactive Toolchain Directory
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Select any tool across design, hardware simulation, analytics, AI engineering, or delivery to inspect how it fits into the workflow.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <div id="tools-groups" class="lg:col-span-8 flex flex-col gap-gutter-md">
+
+            <!-- Group 1: Design, Prototyping & 3D/Hardware -->
+            <div class="p-gutter-lg rounded-md border border-light-outline-variant bg-light-surface-container-low">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface mb-gutter-sm">Design, Prototyping, 3D &amp; Embedded Hardware</h3>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <button type="button" data-tool="Figma" data-cat="Design &amp; Systems" data-role="Primary interface design, design token architecture, interactive prototypes, and component kits." class="tool-btn min-h-11 px-gutter-md rounded-sm border border-accent bg-light-surface font-label text-label-sm text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Figma</button>
+                <button type="button" data-tool="Figma Make" data-cat="AI-Assisted Prototyping" data-role="Rapid interactive UI generation directly from structured design systems and prompt specs." class="tool-btn min-h-11 px-gutter-md rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Figma Make</button>
+                <button type="button" data-tool="Sketch" data-cat="UI Design" data-role="Vector interface design and legacy design-system symbol maintenance." class="tool-btn min-h-11 px-gutter-md rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Sketch</button>
+                <button type="button" data-tool="Zeplin" data-cat="Engineering Handoff" data-role="Redline specifications, token inspection, and design-to-engineering handoff." class="tool-btn min-h-11 px-gutter-md rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Zeplin</button>
+                <button type="button" data-tool="Miro" data-cat="Discovery &amp; Workshops" data-role="Patient journey mapping, IBM Loop playbacks, service blueprints, and clinical workflow synthesis." class="tool-btn min-h-11 px-gutter-md rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Miro</button>
+                <button type="button" data-tool="Framer" data-cat="Interactive Web" data-role="High-craft responsive web prototypes with real motion physics and live publishing." class="tool-btn min-h-11 px-gutter-md rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Framer</button>
+                <button type="button" data-tool="Asprite" data-cat="Pixel &amp; Icon Craft" data-role="Crisp low-resolution icon sprites and embedded display pixel assets." class="tool-btn min-h-11 px-gutter-md rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Asprite</button>
+                <button type="button" data-tool="Unity 3D" data-cat="Spatial &amp; HMI Simulation" data-role="Real-time 3D HMI, spatial cockpit, and medical device simulation environments." class="tool-btn min-h-11 px-gutter-md rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Unity 3D</button>
+                <button type="button" data-tool="SolidWorks" data-cat="Industrial &amp; Medical CAD" data-role="3D mechanical enclosure review for physical ergonomics and medical device form factors." class="tool-btn min-h-11 px-gutter-md rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">SolidWorks</button>
+                <button type="button" data-tool="LabVIEW" data-cat="Instrumentation &amp; Telemetry" data-role="Hardware-in-the-loop sensor telemetry, benchtop test rigs, and clinical instrument UI." class="tool-btn min-h-11 px-gutter-md rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">LabVIEW</button>
+                <button type="button" data-tool="DaVinci Resolve" data-cat="Video &amp; Research Editing" data-role="Usability study highlight reels, stakeholder playback edits, and product demos." class="tool-btn min-h-11 px-gutter-md rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">DaVinci Resolve</button>
+                <button type="button" data-tool="DJI Drone" data-cat="Field Capture &amp; Spatial Media" data-role="Aerial site capture and spatial context documentation for field operations." class="tool-btn min-h-11 px-gutter-md rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">DJI Drone</button>
+              </div>
+            </div>
+
+            <!-- Group 2: Analytics, BI & Experimentation -->
+            <div class="p-gutter-lg rounded-md border border-light-outline-variant bg-light-surface-container-low">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface mb-gutter-sm">Analytics, Health BI, Experimentation &amp; SEO</h3>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <button type="button" data-tool="Google Analytics" data-cat="Web Telemetry" data-role="Funnel conversion tracking, acquisition attribution, and engagement cohorts." class="tool-btn min-h-11 px-gutter-md rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Google Analytics</button>
+                <button type="button" data-tool="Matomo" data-cat="Privacy-First Analytics" data-role="GDPR/HIPAA-conscious self-hosted analytics without third-party data leakage." class="tool-btn min-h-11 px-gutter-md rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Matomo</button>
+                <button type="button" data-tool="PowerBI" data-cat="Business &amp; Clinical BI" data-role="Executive KPI dashboards, operational throughput reporting, and clinical metrics." class="tool-btn min-h-11 px-gutter-md rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">PowerBI</button>
+                <button type="button" data-tool="QlikView" data-cat="Enterprise BI" data-role="Associative clinical and operational dataset exploration for stakeholder reviews." class="tool-btn min-h-11 px-gutter-md rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">QlikView</button>
+                <button type="button" data-tool="Tableau" data-cat="Data Visualization" data-role="Interactive health data visualization and cohort trend storytelling." class="tool-btn min-h-11 px-gutter-md rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Tableau</button>
+                <button type="button" data-tool="Clarity" data-cat="Behavioral Telemetry" data-role="Session replays, rage-click detection, and scroll-depth diagnostics." class="tool-btn min-h-11 px-gutter-md rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Clarity</button>
+                <button type="button" data-tool="Hotjar" data-cat="UX Feedback &amp; Heatmaps" data-role="Click heatmaps, micro-surveys, and friction discovery on live flows." class="tool-btn min-h-11 px-gutter-md rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Hotjar</button>
+                <button type="button" data-tool="Optimizely" data-cat="A/B Experimentation" data-role="Controlled feature flagging and multivariate A/B testing for conversion lift." class="tool-btn min-h-11 px-gutter-md rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Optimizely</button>
+                <button type="button" data-tool="Semrush" data-cat="Market &amp; Search Intelligence" data-role="Competitive market analysis, search demand sizing, and technical web audits." class="tool-btn min-h-11 px-gutter-md rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Semrush</button>
+                <button type="button" data-tool="Ahrefs" data-cat="SEO &amp; Content Audits" data-role="Backlink authority analysis, organic traffic benchmarks, and IA gap audits." class="tool-btn min-h-11 px-gutter-md rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Ahrefs</button>
+              </div>
+            </div>
+
+            <!-- Group 3: AI, Automation, Web & Delivery -->
+            <div class="p-gutter-lg rounded-md border border-light-outline-variant bg-light-surface-container-low">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface mb-gutter-sm">AI Engineering, Automation, CMS &amp; Delivery</h3>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <button type="button" data-tool="Cursor AI" data-cat="AI Code Editor" data-role="Rapid frontend prototyping, design-system implementation, and semantic HTML/ARIA engineering." class="tool-btn min-h-11 px-gutter-md rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Cursor AI</button>
+                <button type="button" data-tool="ChatGPT" data-cat="AI Synthesis &amp; Ideation" data-role="Research synthesis, interview script critique, and rapid edge-case exploration." class="tool-btn min-h-11 px-gutter-md rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">ChatGPT</button>
+                <button type="button" data-tool="Lovable" data-cat="AI App Prototyping" data-role="Full-stack functional web prototypes for stakeholder validation before sprint commitment." class="tool-btn min-h-11 px-gutter-md rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Lovable</button>
+                <button type="button" data-tool="N8n" data-cat="Workflow Automation" data-role="Low-code API orchestration connecting research ops, CRM alerts, and telemetry webhooks." class="tool-btn min-h-11 px-gutter-md rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">N8n</button>
+                <button type="button" data-tool="Git" data-cat="Version Control" data-role="Branching, PR reviews, and static GitHub Pages deployment." class="tool-btn min-h-11 px-gutter-md rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Git</button>
+                <button type="button" data-tool="Jira" data-cat="Agile Delivery" data-role="Backlog prioritization, sprint planning, and design-engineering ticket tracking." class="tool-btn min-h-11 px-gutter-md rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Jira</button>
+                <button type="button" data-tool="Slack" data-cat="Cross-Functional Ops" data-role="Daily async alignment across product, clinical advisors, QA, and engineering." class="tool-btn min-h-11 px-gutter-md rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Slack</button>
+                <button type="button" data-tool="Adobe Experience Manager" data-cat="Enterprise CMS" data-role="Componentized enterprise healthcare web authoring and localization governance." class="tool-btn min-h-11 px-gutter-md rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Adobe Experience Manager</button>
+                <button type="button" data-tool="WordPress" data-cat="Web Publishing" data-role="Accessible marketing sites, editorial publishing, and custom theme audits." class="tool-btn min-h-11 px-gutter-md rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">WordPress</button>
+                <button type="button" data-tool="HubSpot" data-cat="CRM &amp; Funnel Ops" data-role="Lead lifecycle attribution, onboarding sequences, and stakeholder CRM workflows." class="tool-btn min-h-11 px-gutter-md rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">HubSpot</button>
+                <button type="button" data-tool="Braze" data-cat="Lifecycle Engagement" data-role="Omnichannel patient/user nudges, adherence messaging, and retention journeys." class="tool-btn min-h-11 px-gutter-md rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Braze</button>
+                <button type="button" data-tool="Bannerflow" data-cat="Creative Automation" data-role="Multi-format campaign creative scaling and localization QA." class="tool-btn min-h-11 px-gutter-md rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Bannerflow</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tool Role Inspector -->
+          <aside class="lg:col-span-4 p-gutter-xl rounded-md border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-gutter-sm">
+            <span id="tool-cat" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent uppercase tracking-wider">Design &amp; Systems</span>
+            <h3 id="tool-name" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Figma</h3>
+            <p id="tool-role" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Primary interface design, design token architecture, interactive prototypes, and component kits.
+            </p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface pt-gutter-sm border-t border-light-outline-variant">
+              Tip: Use the search bar above to highlight matching skills and tools across all categories simultaneously.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-light-surface pt-gutter-xl pb-24">
+    <div class="max-w-6xl mx-auto px-page-margin">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-light-outline-variant">
+        <div class="md:col-span-6 flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Inclusive by Design — Knowledge Series</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Built with semantic HTML5, WCAG 2.2 AA contrast tokens, and end-to-end product &amp; clinical UX craft.
+          </p>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Explore</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant">
+            <li><a href="index.html" class="text-accent hover:underline">Accessibility Showcase</a></li>
+            <li><a href="medical-ux.html" class="text-accent hover:underline">Medical UX</a></li>
+            <li><a href="ux-interviews-research.html" class="text-accent hover:underline">Interviews &amp; Flowcharts</a></li>
+            <li><a href="design-system-showcase.html" class="text-accent hover:underline">Design System</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Contact</h3>
+          <a href="mailto:samdimmortal@gmail.com" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent hover:underline break-all">samdimmortal@gmail.com</a>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Hosted on GitHub Pages.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const live = document.getElementById('global-live-region');
+      function announce(msg) {
+        live.textContent = '';
+        setTimeout(() => { live.textContent = msg; }, 50);
+      }
+
+      const domainTabs = Array.from(document.querySelectorAll('.domain-tab'));
+      const pillarCards = Array.from(document.querySelectorAll('.pillar-card'));
+      const skillChips = Array.from(document.querySelectorAll('.skill-chip'));
+      const toolBtns = Array.from(document.querySelectorAll('.tool-btn'));
+      const searchInput = document.getElementById('skill-search');
+      const filterCount = document.getElementById('filter-count');
+
+      let activeFilter = 'all';
+
+      function applyFilters() {
+        const q = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        pillarCards.forEach(card => {
+          const pillar = card.dataset.pillar;
+          const showPillar = activeFilter === 'all' || activeFilter === pillar;
+          card.hidden = !showPillar;
+        });
+
+        skillChips.forEach(chip => {
+          const parentPillar = chip.closest('.pillar-card').dataset.pillar;
+          const matchesTab = activeFilter === 'all' || activeFilter === parentPillar;
+          const matchesQuery = !q || chip.dataset.skill.toLowerCase().includes(q);
+          chip.hidden = !(matchesTab && matchesQuery);
+          if (matchesTab && matchesQuery) visibleCount++;
+        });
+
+        toolBtns.forEach(btn => {
+          const matchesTab = activeFilter === 'all' || activeFilter === 'tools';
+          const matchesQuery = !q || btn.dataset.tool.toLowerCase().includes(q) || btn.dataset.cat.toLowerCase().includes(q);
+          btn.hidden = !(matchesTab && matchesQuery);
+          if (matchesTab && matchesQuery) visibleCount++;
+        });
+
+        filterCount.textContent = `${visibleCount} ${visibleCount === 1 ? 'item' : 'items'}`;
+      }
+
+      domainTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          activeFilter = tab.dataset.filter;
+          domainTabs.forEach(t => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.className = active
+              ? 'domain-tab min-h-11 px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent'
+              : 'domain-tab min-h-11 px-gutter-md rounded-full text-light-on-surface font-label text-label-sm hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent';
+          });
+          applyFilters();
+          announce(`Filtered to ${tab.textContent.trim()}. ${filterCount.textContent} shown.`);
+        });
+      });
+
+      searchInput.addEventListener('input', () => {
+        applyFilters();
+      });
+
+      const toolCat = document.getElementById('tool-cat');
+      const toolName = document.getElementById('tool-name');
+      const toolRole = document.getElementById('tool-role');
+
+      toolBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          toolBtns.forEach(b => {
+            b.classList.remove('border-accent');
+            b.classList.add('border-light-outline-variant');
+          });
+          btn.classList.remove('border-light-outline-variant');
+          btn.classList.add('border-accent');
+          toolCat.textContent = btn.dataset.cat;
+          toolName.textContent = btn.dataset.tool;
+          toolRole.textContent = btn.dataset.role;
+          announce(`Selected tool: ${btn.dataset.tool}`);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
